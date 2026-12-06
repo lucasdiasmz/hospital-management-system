@@ -126,13 +126,13 @@ class InternacaoServiceTest {
     @Test
     void procedimentoApareceNaListaDoCirurgiaoEExigeCirurgiao() {
         ProcedimentoRequest req = new ProcedimentoRequest(LocalDate.now().plusDays(1), LocalTime.of(8, 0), pacienteId,
-                cirurgiaoId, "Apendicectomia", TipoCirurgia.ELETIVA, "Jejum");
+                cirurgiaoId, "Apendicectomia", TipoCirurgia.ELETIVA, "Jejum", "Sala 1", 90);
         Long id = procedimentoService.agendar(req).getId();
 
         assertEquals(id, profissionalService.procedimentosDoCirurgiao(cirurgiaoId).get(0).getId());
         assertThrows(RegraNegocioException.class, () -> profissionalService.procedimentosDoCirurgiao(clinicoId));
         assertThrows(RegraNegocioException.class, () -> procedimentoService.agendar(new ProcedimentoRequest(
-                req.data(), req.horario(), pacienteId, clinicoId, "Apendicectomia", TipoCirurgia.ELETIVA, null)));
+                req.data(), req.horario(), pacienteId, clinicoId, "Apendicectomia", TipoCirurgia.ELETIVA, null, "Sala 2", 90)));
         assertThrows(RegraNegocioException.class, () -> procedimentoService.concluir(id, null));
     }
 }

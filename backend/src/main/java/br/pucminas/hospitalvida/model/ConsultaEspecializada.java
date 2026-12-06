@@ -40,7 +40,7 @@ public class ConsultaEspecializada extends Consulta {
     public void validarRealizacao() {
         validarDadosDaConsulta();
         exigir(especialidade != null, "Informe a especialidade da consulta.");
-        exigir(getProfissional().atendeEspecialidade(especialidade),
+        exigirCompatibilidade(getProfissional().atendeEspecialidade(especialidade),
                 "O profissional " + getProfissional().getNome() + " não atende a especialidade " + especialidade + ".");
         if (encaminhamento != null) {
             exigir(Objects.equals(encaminhamento.getPaciente().getId(), getPaciente().getId()),

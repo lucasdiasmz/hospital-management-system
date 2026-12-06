@@ -85,6 +85,12 @@ public abstract class Consulta extends Atendimento {
         return nova;
     }
 
+    /** Consulta cancelada ou em que o paciente faltou libera o horário na agenda. */
+    @Override
+    public boolean ocupaAgenda() {
+        return situacao != SituacaoConsulta.CANCELADA && situacao != SituacaoConsulta.NAO_COMPARECEU;
+    }
+
     /** Observações clínicas só depois que o atendimento começa. */
     @Override
     protected boolean podeReceberObservacoes() {

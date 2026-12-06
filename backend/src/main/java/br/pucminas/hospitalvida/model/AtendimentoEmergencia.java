@@ -71,6 +71,15 @@ public class AtendimentoEmergencia extends Atendimento {
         this.status = novo;
     }
 
+    /**
+     * A emergência não é marcada com antecedência: a data e o horário são os da chegada.
+     * Por isso ela não reserva horário na agenda dos profissionais.
+     */
+    @Override
+    public boolean ocupaAgenda() {
+        return false;
+    }
+
     @Override
     protected boolean podeReceberObservacoes() {
         return status != StatusEmergencia.AGUARDANDO;

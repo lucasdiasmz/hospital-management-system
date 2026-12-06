@@ -33,6 +33,12 @@ public class ProcedimentoCirurgico extends Atendimento {
     @Column(length = 2000)
     private String observacoesPosOperatorias;
 
+    /** Sala cirúrgica reservada (ex.: "Sala 2"). Dois procedimentos não usam a mesma sala ao mesmo tempo. */
+    private String salaCirurgica;
+
+    /** Quanto tempo a sala e o cirurgião ficam reservados. */
+    private Integer duracaoEstimadaMinutos;
+
     private LocalDateTime inicioEfetivo;
     private LocalDateTime fimEfetivo;
 
@@ -47,10 +53,21 @@ public class ProcedimentoCirurgico extends Atendimento {
     public ProcedimentoCirurgico(LocalDate dataPrevista, LocalTime horarioPrevisto, Paciente paciente,
                                  Profissional cirurgiao, String descricao, TipoCirurgia tipoCirurgia,
                                  String observacoesPreOperatorias) {
+        this(dataPrevista, horarioPrevisto, paciente, cirurgiao, descricao, tipoCirurgia,
+                observacoesPreOperatorias, null, null);
+    }
+
+    /** Sprint 3: também recebe a sala cirúrgica e a duração estimada (padrão: 120 minutos). */
+    public ProcedimentoCirurgico(LocalDate dataPrevista, LocalTime horarioPrevisto, Paciente paciente,
+                                 Profissional cirurgiao, String descricao, TipoCirurgia tipoCirurgia,
+                                 String observacoesPreOperatorias, String salaCirurgica,
+                                 Integer duracaoEstimadaMinutos) {
         super(dataPrevista, horarioPrevisto, paciente, cirurgiao, null);
         this.descricao = descricao;
         this.tipoCirurgia = tipoCirurgia;
         this.observacoesPreOperatorias = observacoesPreOperatorias;
+        this.salaCirurgica = vazio(salaCirurgica) ? null : salaCirurgica.trim();
+        this.duracaoEstimadaMinutos = duracaoEstimadaMinutos;
         this.status = StatusProcedimento.AGENDADO;
     }
 
@@ -58,11 +75,13 @@ public class ProcedimentoCirurgico extends Atendimento {
     public void validarRealizacao() {
         validarDadosComuns();
         exigir(getProfissional() != null, "Informe o cirurgião responsável pelo procedimento.");
-        exigir(getProfissional().podeRealizarCirurgia(),
+        exigirCompatibilidade(getProfissional().podeRealizarCirurgia(),
                 "O profissional " + getProfissional().getNome() + " não é cirurgião.");
         getProfissional().exigirAtivo();
         exigir(!vazio(descricao), "Informe a descrição do procedimento.");
         exigir(tipoCirurgia != null, "Informe o tipo de cirurgia: ELETIVA, URGENCIA ou EMERGENCIA.");
+        exigir(duracaoEstimadaMinutos == null || duracaoEstimadaMinutos > 0,
+                "A duração estimada do procedimento deve ser maior que zero.");
     }
 
     /** Além das condições de realização, uma cirurgia eletiva só pode ser marcada para o futuro. */
@@ -95,6 +114,25 @@ public class ProcedimentoCirurgico extends Atendimento {
         this.status = novo;
     }
 
+    // ---------- Agenda (Sprint 3) ----------
+
+    @Override
+    public int getDuracaoMinutos() {
+        return duracaoEstimadaMinutos == null ? 120 : duracaoEstimadaMinutos;
+    }
+
+    /** Procedimento cancelado ou já concluído libera o cirurgião e a sala. */
+    @Override
+    public boolean ocupaAgenda() {
+        return status != StatusProcedimento.CANCELADO && status != StatusProcedimento.CONCLUIDO;
+    }
+
+    /** True se os dois procedimentos reservam a mesma sala (comparação sem diferenciar maiúsculas). */
+    public boolean usaMesmaSala(ProcedimentoCirurgico outro) {
+        return salaCirurgica != null && outro.salaCirurgica != null
+                && salaCirurgica.equalsIgnoreCase(outro.salaCirurgica);
+    }
+
     @Override
     protected boolean podeReceberObservacoes() {
         return status == StatusProcedimento.EM_ANDAMENTO || status == StatusProcedimento.CONCLUIDO;
@@ -119,6 +157,14 @@ public class ProcedimentoCirurgico extends Atendimento {
 
     public String getObservacoesPosOperatorias() {
         return observacoesPosOperatorias;
+    }
+
+    public String getSalaCirurgica() {
+        return salaCirurgica;
+    }
+
+    public Integer getDuracaoEstimadaMinutos() {
+        return duracaoEstimadaMinutos;
     }
 
     public LocalDateTime getInicioEfetivo() {

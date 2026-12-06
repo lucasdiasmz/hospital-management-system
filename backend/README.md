@@ -120,13 +120,14 @@ Detalhes e exemplos em [`docs/pessoa3-consultas.md`](../docs/pessoa3-consultas.m
 |---|---|---|
 | GET | `/consultas/procedimentos?status=&cirurgiaoId=&pacienteId=` | Lista |
 | GET | `/consultas/procedimentos/{id}` | Busca |
-| POST | `/consultas/procedimentos` | Agenda |
+| POST | `/consultas/procedimentos` | Agenda (exige `salaCirurgica`; recusa sala, cirurgião ou paciente já ocupados no período) |
 | PATCH | `/consultas/procedimentos/{id}/iniciar` · `/concluir` · `/cancelar` | Muda o status |
 
 ```json
 POST /consultas/procedimentos
 { "data": "2026-12-01", "horario": "08:00", "pacienteId": 1, "cirurgiaoId": 3,
-  "descricao": "Apendicectomia", "tipoCirurgia": "ELETIVA", "observacoesPreOperatorias": "Jejum de 8 horas" }
+  "descricao": "Apendicectomia", "tipoCirurgia": "ELETIVA", "observacoesPreOperatorias": "Jejum de 8 horas",
+  "salaCirurgica": "Sala 1", "duracaoEstimadaMinutos": 90 }
 ```
 
 Regras:

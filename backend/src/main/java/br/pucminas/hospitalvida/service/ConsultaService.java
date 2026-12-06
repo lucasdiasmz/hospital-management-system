@@ -29,13 +29,16 @@ public class ConsultaService {
     private final EncaminhamentoRepository encaminhamentoRepository;
     private final PacienteService pacienteService;
     private final ProfissionalService profissionalService;
+    private final AgendaService agendaService;
 
     public ConsultaService(ConsultaRepository repository, EncaminhamentoRepository encaminhamentoRepository,
-                           PacienteService pacienteService, ProfissionalService profissionalService) {
+                           PacienteService pacienteService, ProfissionalService profissionalService,
+                           AgendaService agendaService) {
         this.repository = repository;
         this.encaminhamentoRepository = encaminhamentoRepository;
         this.pacienteService = pacienteService;
         this.profissionalService = profissionalService;
+        this.agendaService = agendaService;
     }
 
     /** Filtros opcionais. Ex.: GET /consultas?situacao=AGENDADA&profissionalId=1 */
@@ -69,6 +72,7 @@ public class ConsultaService {
                     req.motivo(), req.observacoes(), req.especialidade(), buscarEncaminhamento(req.encaminhamentoId()));
         };
         consulta.validarAgendamento();
+        agendaService.verificarDisponibilidade(consulta);
         return repository.save(consulta);
     }
 
@@ -89,7 +93,9 @@ public class ConsultaService {
         exigir(req.data() != null && req.horario() != null, "Informe a nova data e o novo horário.");
         Consulta original = buscar(id);
         exigir(!repository.existsByConsultaOriginal_Id(id), "Esta consulta já foi reagendada.");
-        return repository.save(original.reagendar(req.data(), req.horario()));
+        Consulta nova = original.reagendar(req.data(), req.horario());
+        agendaService.verificarDisponibilidade(nova);
+        return repository.save(nova);
     }
 
     private Encaminhamento buscarEncaminhamento(Long id) {

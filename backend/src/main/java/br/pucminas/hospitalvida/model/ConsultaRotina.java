@@ -22,7 +22,7 @@ public class ConsultaRotina extends Consulta {
     @Override
     public void validarRealizacao() {
         validarDadosDaConsulta();
-        exigir(getProfissional().podeRealizarConsultaRotina(),
+        exigirCompatibilidade(getProfissional().podeRealizarConsultaRotina(),
                 "A consulta de rotina deve ser realizada por um médico clínico geral.");
     }
 

@@ -20,12 +20,14 @@ public class ProcedimentoService {
     private final ProcedimentoRepository repository;
     private final PacienteService pacienteService;
     private final ProfissionalService profissionalService;
+    private final AgendaService agendaService;
 
     public ProcedimentoService(ProcedimentoRepository repository, PacienteService pacienteService,
-                               ProfissionalService profissionalService) {
+                               ProfissionalService profissionalService, AgendaService agendaService) {
         this.repository = repository;
         this.pacienteService = pacienteService;
         this.profissionalService = profissionalService;
+        this.agendaService = agendaService;
     }
 
     /** Filtros opcionais. Ex.: ?status=AGENDADO&cirurgiaoId=3 */
@@ -49,10 +51,13 @@ public class ProcedimentoService {
     public ProcedimentoCirurgico agendar(ProcedimentoRequest req) {
         exigir(req.pacienteId() != null, "Informe o pacienteId.");
         exigir(req.cirurgiaoId() != null, "Informe o cirurgiaoId.");
+        exigir(req.salaCirurgica() != null && !req.salaCirurgica().isBlank(), "Informe a sala cirúrgica.");
         ProcedimentoCirurgico procedimento = new ProcedimentoCirurgico(req.data(), req.horario(),
                 pacienteService.buscarPorId(req.pacienteId()), profissionalService.buscar(req.cirurgiaoId()),
-                req.descricao(), req.tipoCirurgia(), req.observacoesPreOperatorias());
+                req.descricao(), req.tipoCirurgia(), req.observacoesPreOperatorias(), req.salaCirurgica(),
+                req.duracaoEstimadaMinutos());
         procedimento.validarAgendamento();
+        agendaService.verificarDisponibilidade(procedimento);
         return repository.save(procedimento);
     }
 

@@ -1,8 +1,10 @@
 package br.pucminas.hospitalvida.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+import br.pucminas.hospitalvida.exception.ProfissionalIncompativelException;
 import br.pucminas.hospitalvida.exception.RegraNegocioException;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
@@ -71,6 +73,38 @@ public abstract class Atendimento {
     /** Em que momento do atendimento é permitido registrar observações. */
     protected abstract boolean podeReceberObservacoes();
 
+    // ---------- Agenda (Sprint 3) ----------
+
+    /** Duração padrão de um atendimento na agenda. ProcedimentoCirurgico sobrescreve. */
+    public int getDuracaoMinutos() {
+        return 30;
+    }
+
+    /**
+     * Se este atendimento ainda reserva o horário na agenda.
+     * Cada modalidade sobrescreve: consulta cancelada ou cirurgia cancelada liberam o horário.
+     */
+    public boolean ocupaAgenda() {
+        return true;
+    }
+
+    public LocalDateTime getInicio() {
+        return LocalDateTime.of(data, horario);
+    }
+
+    public LocalDateTime getFim() {
+        return getInicio().plusMinutes(getDuracaoMinutos());
+    }
+
+    /** Dois atendimentos conflitam quando os períodos [início, fim) se sobrepõem. */
+    public boolean conflitaCom(Atendimento outro) {
+        if (outro == null || outro == this || data == null || horario == null
+                || outro.data == null || outro.horario == null) {
+            return false;
+        }
+        return getInicio().isBefore(outro.getFim()) && outro.getInicio().isBefore(getFim());
+    }
+
     // ---------- Comportamentos comuns ----------
 
     /** Acrescenta a observação às anteriores, sem apagar o que já foi registrado. */
@@ -95,6 +129,13 @@ public abstract class Atendimento {
     protected static void exigir(boolean condicao, String mensagem) {
         if (!condicao) {
             throw new RegraNegocioException(mensagem);
+        }
+    }
+
+    /** Usado quando o profissional não pode realizar a modalidade (vira ProfissionalIncompativelException). */
+    protected static void exigirCompatibilidade(boolean condicao, String mensagem) {
+        if (!condicao) {
+            throw new ProfissionalIncompativelException(mensagem);
         }
     }
 
