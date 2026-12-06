@@ -52,36 +52,51 @@
         <div class="breadcrumb">Consultas / Agendar</div>
         <h1>Agendar Consulta</h1>
 
-        <form class="formulario" action="#" method="post">
+        <p id="mensagem" class="mensagem" hidden></p>
+
+        <form class="formulario" id="formConsulta" novalidate>
+          <div class="linha">
+            <div class="campo campo--data">
+              <label for="tipo">Tipo de consulta *</label>
+              <select id="tipo" name="tipo" required>
+                <option value="ROTINA" selected>Rotina (clínico geral)</option>
+                <option value="ESPECIALIZADA">Especializada</option>
+              </select>
+            </div>
+            <div class="campo campo--horario" id="campoEspecialidade" hidden>
+              <label for="especialidade">Especialidade *</label>
+              <select id="especialidade" name="especialidade">
+                <option value="CARDIOLOGIA">Cardiologia</option>
+                <option value="NEUROLOGIA">Neurologia</option>
+                <option value="ORTOPEDIA">Ortopedia</option>
+                <option value="PEDIATRIA">Pediatria</option>
+                <option value="DERMATOLOGIA">Dermatologia</option>
+                <option value="GINECOLOGIA">Ginecologia</option>
+                <option value="ONCOLOGIA">Oncologia</option>
+                <option value="PSIQUIATRIA">Psiquiatria</option>
+              </select>
+            </div>
+          </div>
           <div class="campo">
             <label for="paciente">Paciente *</label>
             <select id="paciente" name="paciente" required>
-              <option value="" selected disabled hidden>Selecione o paciente</option>
-              <option value="joao">João Silva</option>
-              <option value="maria">Maria Oliveira</option>
-              <option value="carlos">Carlos Santos</option>
-              <option value="ana">Ana Souza</option>
-              <option value="pedro">Pedro Lima</option>
+              <option value="" selected disabled hidden>Carregando pacientes...</option>
             </select>
           </div>
           <div class="campo">
             <label for="profissional">Profissional *</label>
             <select id="profissional" name="profissional" required>
-              <option value="" selected disabled hidden>Selecione o profissional</option>
-              <option value="rafael">Dr. Rafael Costa</option>
-              <option value="fernanda">Dra. Fernanda Lima</option>
-              <option value="marcos">Dr. Marcos Alves</option>
-              <option value="juliana">Dra. Juliana Rocha</option>
+              <option value="" selected disabled hidden>Carregando profissionais...</option>
             </select>
           </div>
           <div class="linha">
             <div class="campo campo--data">
               <label for="data">Data *</label>
-              <input type="text" id="data" name="data" placeholder="dd/mm/aaaa" required>
+              <input type="date" id="data" name="data" required>
             </div>
             <div class="campo campo--horario">
               <label for="horario">Horário *</label>
-              <input type="text" id="horario" name="horario" placeholder="HH:MM" required>
+              <input type="time" id="horario" name="horario" required>
             </div>
           </div>
           <div class="campo">
@@ -102,5 +117,8 @@
     </div>
 
   </div>
+
+  <script src="../../api.js"></script>
+  <script src="novaConsulta.js"></script>
 </body>
 </html>

@@ -286,3 +286,59 @@ h1 {
 }
 .selo--confirmada { background: #dcebe1; color: #1f3a2b; }
 .selo--pendente { background: #f7ecc8; color: #4a3b12; }
+/* ----- Sprint 3: dados vindos da API ----- */
+.filtro-select {
+  height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #cdd6e0;
+  border-radius: 8px;
+  color: #6b7a8c;
+}
+
+.filtro-select .ic { width: 18px; height: 18px; }
+
+.filtro-select select,
+.acoes select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1f2d3d;
+  cursor: pointer;
+}
+
+.acoes select {
+  font-size: 11px;
+  border: 1px solid #cdd6e0;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.tabela td.vazio {
+  text-align: center;
+  color: #6b7a8c;
+}
+
+.mensagem {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8dcdc;
+  color: #5c1f1f;
+}
+
+.mensagem--sucesso {
+  background: #dcebe1;
+  color: #1f3a2b;
+}
+
+.selo--agendada { background: #f7ecc8; color: #4a3b12; }
+.selo--em_atendimento { background: #dbe6f3; color: #1f2d3d; }
+.selo--concluida { background: #e3e7ec; color: #33414f; }
+.selo--cancelada,
+.selo--nao_compareceu { background: #f8dcdc; color: #5c1f1f; }

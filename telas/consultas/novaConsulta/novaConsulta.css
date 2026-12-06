@@ -151,6 +151,7 @@ h1 {
 }
 
 .campo input,
+.campo select,
 .campo textarea {
   width: 100%;
   padding: 0 13px;
@@ -162,7 +163,8 @@ h1 {
   background: #fff;
 }
 
-.campo input { height: 36px; }
+.campo input,
+.campo select { height: 36px; }
 
 .campo textarea {
   height: 70px;
@@ -174,6 +176,7 @@ h1 {
 .campo textarea::placeholder { color: #6b7a8c; }
 
 .campo input:focus,
+.campo select:focus,
 .campo textarea:focus {
   outline: none;
   border-color: #4a6078;
@@ -251,4 +254,20 @@ h1 {
   outline: none;
   border-color: #4a6078;
   box-shadow: 0 0 0 3px rgba(74, 96, 120, 0.15);
+}
+/* ----- Sprint 3: mensagens da API ----- */
+[hidden] { display: none !important; }
+
+.mensagem {
+  margin: 16px 0 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8dcdc;
+  color: #5c1f1f;
+}
+
+.mensagem--sucesso {
+  background: #dcebe1;
+  color: #1f3a2b;
 }

@@ -61,12 +61,23 @@
         <div class="filtros">
           <div class="campo-busca">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input type="text" placeholder="Buscar por paciente, profissional...">
+            <input type="text" id="busca" placeholder="Buscar por paciente, profissional...">
           </div>
-          <button class="btn btn--claro" type="button">
-            <svg class="ic"><use href="#i-filter"/></svg> Filtros
-          </button>
+          <label class="filtro-select">
+            <svg class="ic"><use href="#i-filter"/></svg>
+            <select id="filtroSituacao" aria-label="Filtrar por situação">
+              <option value="">Todas as situações</option>
+              <option value="AGENDADA">Agendada</option>
+              <option value="CONFIRMADA">Confirmada</option>
+              <option value="EM_ATENDIMENTO">Em atendimento</option>
+              <option value="CONCLUIDA">Concluída</option>
+              <option value="CANCELADA">Cancelada</option>
+              <option value="NAO_COMPARECEU">Não compareceu</option>
+            </select>
+          </label>
         </div>
+
+        <p id="mensagem" class="mensagem" hidden></p>
 
         <table class="tabela">
           <thead>
@@ -79,62 +90,16 @@
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>João Silva</td>
-              <td>Dr. Rafael Costa</td>
-              <td>10/10/2025</td>
-              <td>08:00</td>
-              <td><span class="selo selo--confirmada">Confirmada</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
-            <tr>
-              <td>Maria Oliveira</td>
-              <td>Dra. Fernanda Lima</td>
-              <td>10/10/2025</td>
-              <td>10:30</td>
-              <td><span class="selo selo--confirmada">Confirmada</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
-            <tr>
-              <td>Carlos Santos</td>
-              <td>Dr. Marcos Alves</td>
-              <td>11/10/2025</td>
-              <td>14:00</td>
-              <td><span class="selo selo--pendente">Pendente</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
-            <tr>
-              <td>Ana Souza</td>
-              <td>Dra. Juliana Rocha</td>
-              <td>11/10/2025</td>
-              <td>16:30</td>
-              <td><span class="selo selo--confirmada">Confirmada</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
-            <tr>
-              <td>Pedro Lima</td>
-              <td>Dr. Rafael Costa</td>
-              <td>12/10/2025</td>
-              <td>09:00</td>
-              <td><span class="selo selo--pendente">Pendente</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
+          <tbody id="corpoTabela">
+            <tr><td colspan="6" class="vazio">Carregando consultas...</td></tr>
           </tbody>
         </table>
-
-        <nav class="paginacao">
-          <a href="#" class="seta">&lt;</a>
-          <a href="#" class="pag ativa">1</a>
-          <a href="#" class="pag">2</a>
-          <a href="#" class="pag">3</a>
-          <a href="#" class="pag">4</a>
-          <a href="#" class="pag">5</a>
-          <a href="#" class="seta">&gt;</a>
-        </nav>
       </main>
     </div>
 
   </div>
+
+  <script src="../api.js"></script>
+  <script src="consultas.js"></script>
 </body>
 </html>
