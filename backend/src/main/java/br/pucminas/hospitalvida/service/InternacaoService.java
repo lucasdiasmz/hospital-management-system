@@ -11,9 +11,11 @@ import br.pucminas.hospitalvida.dto.InternacaoRequest;
 import br.pucminas.hospitalvida.exception.RecursoNaoEncontradoException;
 import br.pucminas.hospitalvida.exception.RegraNegocioException;
 import br.pucminas.hospitalvida.model.Internacao;
+import br.pucminas.hospitalvida.model.MovimentacaoInternacao;
 import br.pucminas.hospitalvida.model.Paciente;
 import br.pucminas.hospitalvida.model.enums.StatusInternacao;
 import br.pucminas.hospitalvida.repository.InternacaoRepository;
+import br.pucminas.hospitalvida.repository.MovimentacaoInternacaoRepository;
 
 @Service
 @Transactional
@@ -23,10 +25,13 @@ public class InternacaoService {
     private final PacienteService pacienteService;
     private final ProfissionalService profissionalService;
     private final QuartoService quartoService;
+    private final MovimentacaoInternacaoRepository movimentacaoRepository;
 
     public InternacaoService(InternacaoRepository repository, PacienteService pacienteService,
-                             ProfissionalService profissionalService, QuartoService quartoService) {
+                             ProfissionalService profissionalService, QuartoService quartoService,
+                             MovimentacaoInternacaoRepository movimentacaoRepository) {
         this.repository = repository;
+        this.movimentacaoRepository = movimentacaoRepository;
         this.pacienteService = pacienteService;
         this.profissionalService = profissionalService;
         this.quartoService = quartoService;
@@ -45,6 +50,20 @@ public class InternacaoService {
     @Transactional(readOnly = true)
     public Internacao buscar(Long id) {
         return repository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Internação", id));
+    }
+
+    /** Quartos por onde o paciente passou nesta internação, com data de entrada e saída de cada um. */
+    @Transactional(readOnly = true)
+    public List<MovimentacaoInternacao> historico(Long id) {
+        buscar(id);
+        return movimentacaoRepository.findByInternacao_IdOrderByDataEntradaAscIdAsc(id);
+    }
+
+    /** Todas as internações do paciente (ativas e encerradas), da mais recente para a mais antiga. */
+    @Transactional(readOnly = true)
+    public List<Internacao> doPaciente(Long pacienteId) {
+        pacienteService.buscarPorId(pacienteId);
+        return listar(null, pacienteId);
     }
 
     public Internacao internar(InternacaoRequest req) {

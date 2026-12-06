@@ -52,44 +52,36 @@
         <div class="breadcrumb">Internações / Nova</div>
         <h1>Nova Internação</h1>
 
-        <form class="formulario" action="#" method="post">
+        <p id="mensagem" class="mensagem" hidden></p>
+
+        <form class="formulario" id="formInternacao" novalidate>
           <div class="campo">
             <label for="paciente">Paciente *</label>
             <select id="paciente" name="paciente" required>
-              <option value="" selected disabled hidden>Selecione o paciente</option>
-              <option value="joao">João Silva</option>
-              <option value="maria">Maria Oliveira</option>
-              <option value="carlos">Carlos Santos</option>
-              <option value="ana">Ana Souza</option>
-              <option value="pedro">Pedro Lima</option>
+              <option value="" selected disabled hidden>Carregando pacientes...</option>
             </select>
           </div>
           <div class="campo">
             <label for="quarto">Quarto *</label>
             <select id="quarto" name="quarto" required>
-              <option value="" selected disabled hidden>Selecione o quarto</option>
-              <option value="102">102 - Enfermaria</option>
-              <option value="103">103 - Enfermaria</option>
-              <option value="202">202 - Enfermaria</option>
+              <option value="" selected disabled hidden>Carregando quartos...</option>
             </select>
+            <small class="dica">Só aparecem quartos com leito livre.</small>
           </div>
           <div class="campo">
             <label for="profissional">Profissional responsável *</label>
             <select id="profissional" name="profissional" required>
-              <option value="" selected disabled hidden>Selecione o profissional</option>
-              <option value="rafael">Dr. Rafael Costa</option>
-              <option value="fernanda">Dra. Fernanda Lima</option>
-              <option value="marcos">Dr. Marcos Alves</option>
-              <option value="juliana">Dra. Juliana Rocha</option>
+              <option value="" selected disabled hidden>Carregando profissionais...</option>
             </select>
           </div>
           <div class="campo">
-            <label for="entrada">Data de entrada *</label>
-            <input type="text" id="entrada" name="entrada" placeholder="dd/mm/aaaa" required>
+            <label for="dataPrevistaAlta">Previsão de alta</label>
+            <input type="date" id="dataPrevistaAlta" name="dataPrevistaAlta">
+            <small class="dica">Opcional. A data de entrada é registrada automaticamente.</small>
           </div>
           <div class="campo">
-            <label for="observacoes">Observações</label>
-            <textarea id="observacoes" name="observacoes" placeholder="Observações adicionais (opcional)"></textarea>
+            <label for="observacoes">Observações <span id="obsObrigatoria" hidden>*</span></label>
+            <textarea id="observacoes" name="observacoes" placeholder="Observações adicionais (obrigatório em UTI e isolamento)"></textarea>
           </div>
 
           <div class="botoes">
@@ -101,5 +93,7 @@
     </div>
 
   </div>
+  <script src="../../api.js"></script>
+  <script src="novaInternacao.js"></script>
 </body>
 </html>

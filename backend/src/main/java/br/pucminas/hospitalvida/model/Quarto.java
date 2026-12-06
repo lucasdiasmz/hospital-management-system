@@ -1,5 +1,6 @@
 package br.pucminas.hospitalvida.model;
 
+import br.pucminas.hospitalvida.exception.QuartoSemVagasException;
 import br.pucminas.hospitalvida.exception.RegraNegocioException;
 import br.pucminas.hospitalvida.model.enums.SituacaoQuarto;
 import br.pucminas.hospitalvida.model.enums.TipoQuarto;
@@ -55,7 +56,9 @@ public class Quarto {
 
     public void ocupar() {
         exigir(situacao != SituacaoQuarto.INDISPONIVEL, "O quarto " + numero + " está indisponível.");
-        exigir(ocupacaoAtual < capacidadeMaxima, "O quarto " + numero + " está lotado.");
+        if (ocupacaoAtual >= capacidadeMaxima) {
+            throw new QuartoSemVagasException(numero, capacidadeMaxima);
+        }
         ocupacaoAtual++;
         atualizarSituacao();
     }

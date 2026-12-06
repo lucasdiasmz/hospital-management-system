@@ -61,12 +61,20 @@
         <div class="filtros">
           <div class="campo-busca">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input type="text" placeholder="Buscar por paciente, quarto...">
+            <input type="text" id="busca" placeholder="Buscar por paciente, quarto, profissional...">
           </div>
-          <button class="btn btn--claro" type="button">
-            <svg class="ic"><use href="#i-filter"/></svg> Filtros
-          </button>
+          <label class="filtro-select">
+            <svg class="ic"><use href="#i-filter"/></svg>
+            <select id="filtroStatus" aria-label="Filtrar por situação">
+              <option value="">Todas as situações</option>
+              <option value="ATIVA">Ativa</option>
+              <option value="ENCERRADA">Alta</option>
+              <option value="CANCELADA">Cancelada</option>
+            </select>
+          </label>
         </div>
+
+        <p id="mensagem" class="mensagem" hidden></p>
 
         <table class="tabela">
           <thead>
@@ -79,54 +87,42 @@
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Maria Oliveira</td>
-              <td>101 - Enfermaria</td>
-              <td>Dr. Marcos Alves</td>
-              <td>05/10/2025</td>
-              <td><span class="selo selo--ativa">Ativa</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
-            <tr>
-              <td>Carlos Santos</td>
-              <td>203 - Enfermaria</td>
-              <td>Dra. Juliana Rocha</td>
-              <td>09/10/2025</td>
-              <td><span class="selo selo--ativa">Ativa</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
-            <tr>
-              <td>Ana Souza</td>
-              <td>305 - UTI</td>
-              <td>Dr. Rafael Costa</td>
-              <td>08/10/2025</td>
-              <td><span class="selo selo--alta">Alta</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
-            <tr>
-              <td>Pedro Lima</td>
-              <td>102 - Enfermaria</td>
-              <td>Dra. Fernanda Lima</td>
-              <td>20/09/2025</td>
-              <td><span class="selo selo--ativa">Ativa</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações">...</button></td>
-            </tr>
+          <tbody id="corpoTabela">
+            <tr><td colspan="6" class="vazio">Carregando internações...</td></tr>
           </tbody>
         </table>
+        <section id="painelTransferencia" class="painel" hidden>
+          <h2>Transferir <span id="transferenciaPaciente"></span></h2>
+          <form id="formTransferencia" class="painel__linha">
+            <label>Quarto de destino
+              <select id="quartoDestino" required></select>
+            </label>
+            <button type="submit" class="btn btn--claro">Confirmar transferência</button>
+          </form>
+          <button type="button" class="painel__fechar" data-fechar="painelTransferencia">Fechar</button>
+        </section>
 
-        <nav class="paginacao">
-          <a href="#" class="seta">&lt;</a>
-          <a href="#" class="pag ativa">1</a>
-          <a href="#" class="pag">2</a>
-          <a href="#" class="pag">3</a>
-          <a href="#" class="pag">4</a>
-          <a href="#" class="pag">5</a>
-          <a href="#" class="seta">&gt;</a>
-        </nav>
+        <section id="painelAlta" class="painel" hidden>
+          <h2>Alta de <span id="altaPaciente"></span></h2>
+          <form id="formAlta" class="painel__linha">
+            <label>Data da alta
+              <input type="date" id="dataAlta" required>
+            </label>
+            <button type="submit" class="btn btn--claro">Registrar alta</button>
+          </form>
+          <button type="button" class="painel__fechar" data-fechar="painelAlta">Fechar</button>
+        </section>
+
+        <section id="painelHistorico" class="painel" hidden>
+          <h2>Histórico de quartos: <span id="historicoPaciente"></span></h2>
+          <ol id="listaHistorico"></ol>
+          <button type="button" class="painel__fechar" data-fechar="painelHistorico">Fechar</button>
+        </section>
       </main>
     </div>
 
   </div>
+  <script src="../api.js"></script>
+  <script src="internacao.js"></script>
 </body>
 </html>

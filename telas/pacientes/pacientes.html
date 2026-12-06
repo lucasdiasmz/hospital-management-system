@@ -61,12 +61,11 @@
         <div class="filtros">
           <div class="campo-busca">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input type="text" placeholder="Buscar por nome, CPF, telefone...">
+            <input type="text" id="busca" placeholder="Buscar por nome, CPF, telefone...">
           </div>
-          <button class="btn btn--claro" type="button">
-            <svg class="ic"><use href="#i-filter"/></svg> Filtros
-          </button>
         </div>
+
+        <p id="mensagem" class="mensagem" hidden></p>
 
         <table class="tabela">
           <thead>
@@ -77,52 +76,20 @@
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>João Silva</td>
-              <td>123.456.789-00</td>
-              <td>(31) 98765-4321</td>
-              <td class="acoes"><button type="button">...</button></td>
-            </tr>
-            <tr>
-              <td>Maria Oliveira</td>
-              <td>987.654.321-00</td>
-              <td>(31) 91234-5678</td>
-              <td class="acoes"><button type="button">...</button></td>
-            </tr>
-            <tr>
-              <td>Carlos Santos</td>
-              <td>456.789.123-00</td>
-              <td>(31) 99076-5432</td>
-              <td class="acoes"><button type="button">...</button></td>
-            </tr>
-            <tr>
-              <td>Ana Souza</td>
-              <td>321.654.987-00</td>
-              <td>(31) 99456-7890</td>
-              <td class="acoes"><button type="button">...</button></td>
-            </tr>
-            <tr>
-              <td>Pedro Lima</td>
-              <td>654.987.321-00</td>
-              <td>(31) 97954-3210</td>
-              <td class="acoes"><button type="button">...</button></td>
-            </tr>
+          <tbody id="corpoTabela">
+            <tr><td colspan="4" class="vazio">Carregando pacientes...</td></tr>
           </tbody>
         </table>
-
-        <nav class="paginacao">
-          <a href="#" class="seta">&lt;</a>
-          <a href="#" class="pag ativa">1</a>
-          <a href="#" class="pag">2</a>
-          <a href="#" class="pag">3</a>
-          <a href="#" class="pag">4</a>
-          <a href="#" class="pag">5</a>
-          <a href="#" class="seta">&gt;</a>
-        </nav>
+        <section id="painelInternacoes" class="painel" hidden>
+          <h2>Internações de <span id="internacoesPaciente"></span></h2>
+          <ul id="listaInternacoes"></ul>
+          <button type="button" class="painel__fechar" data-fechar="painelInternacoes">Fechar</button>
+        </section>
       </main>
     </div>
 
   </div>
+  <script src="../api.js"></script>
+  <script src="pacientes.js"></script>
 </body>
 </html>

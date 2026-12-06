@@ -11,8 +11,10 @@ cd backend
 mvn spring-boot:run
 ```
 
-A API sobe em `http://localhost:8080`. O banco é H2 em memória (os dados somem ao parar a aplicação);
-o console fica em `http://localhost:8080/h2-console` com JDBC URL `jdbc:h2:mem:hospitalvida`, usuário `sa` e senha vazia.
+A API sobe em `http://localhost:8080`. O banco é H2 em arquivo (`backend/data/hospitalvida.mv.db`): os dados
+continuam lá quando a aplicação para. Para começar do zero, apague a pasta `data/` com a API parada.
+O console fica em `http://localhost:8080/h2-console` com JDBC URL `jdbc:h2:file:./data/hospitalvida`, usuário `sa` e senha vazia.
+Os testes (`mvn test`) usam um H2 em memória próprio (`src/test/resources/application.properties`) e não mexem em `data/`.
 
 Testes: `mvn test`.
 
@@ -150,6 +152,8 @@ Regras:
 | PATCH | `/internacoes/{id}/alta` | Registra a alta e libera o leito |
 | PATCH | `/internacoes/{id}/transferencia` | Muda de quarto |
 | PATCH | `/internacoes/{id}/cancelar` | Cancela e libera o leito |
+| GET | `/internacoes/{id}/historico` | Quartos por onde o paciente passou (entrada e saída de cada um) |
+| GET | `/pacientes/{id}/internacoes` | Todas as internações do paciente, da mais recente para a mais antiga |
 
 ```json
 POST /quartos
@@ -169,4 +173,6 @@ POST /internacoes
 Regras:
 - A situação do quarto acompanha a ocupação; só quarto vazio pode ser bloqueado.
 - O paciente só pode ter uma internação ativa, e quartos lotados ou bloqueados não recebem pacientes.
+- Quarto lotado lança `QuartoSemVagasException` (herda de `RegraNegocioException`, então volta **422**), tanto ao internar quanto ao transferir.
+- Cada internação guarda o histórico de quartos (`MovimentacaoInternacao`): a transferência fecha o quarto atual e abre o novo; a alta e o cancelamento fecham o último.
 - Na transferência, o leito novo é ocupado antes de liberar o antigo.

@@ -17,6 +17,7 @@ import br.pucminas.hospitalvida.dto.AltaRequest;
 import br.pucminas.hospitalvida.dto.InternacaoRequest;
 import br.pucminas.hospitalvida.dto.TransferenciaRequest;
 import br.pucminas.hospitalvida.model.Internacao;
+import br.pucminas.hospitalvida.model.MovimentacaoInternacao;
 import br.pucminas.hospitalvida.model.enums.StatusInternacao;
 import br.pucminas.hospitalvida.service.InternacaoService;
 
@@ -41,6 +42,12 @@ public class InternacaoController {
     @GetMapping("/{id}")
     public Internacao buscar(@PathVariable("id") Long id) {
         return service.buscar(id);
+    }
+
+    /** Quartos por onde o paciente passou nesta internação (entrada e saída de cada um). */
+    @GetMapping("/{id}/historico")
+    public List<MovimentacaoInternacao> historico(@PathVariable("id") Long id) {
+        return service.historico(id);
     }
 
     @PostMapping

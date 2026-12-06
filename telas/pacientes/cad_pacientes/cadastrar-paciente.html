@@ -51,7 +51,9 @@
         <div class="breadcrumb">Pacientes / Cadastrar</div>
         <h1>Cadastrar Paciente</h1>
 
-        <form class="formulario" action="#" method="post">
+        <p id="mensagem" class="mensagem" hidden></p>
+
+        <form class="formulario" id="formPaciente" novalidate>
           <div class="campo">
             <label for="nome">Nome *</label>
             <input type="text" id="nome" name="nome" placeholder="Digite o nome completo" required>
@@ -64,7 +66,7 @@
             </div>
             <div class="campo campo--nascimento">
               <label for="nascimento">Data de nascimento *</label>
-              <input type="text" id="nascimento" name="nascimento" placeholder="dd/mm/aaaa" required>
+              <input type="date" id="nascimento" name="dataNascimento" required>
             </div>
           </div>
 
@@ -92,5 +94,7 @@
     </div>
 
   </div>
+  <script src="../../api.js"></script>
+  <script src="cadastrar-paciente.js"></script>
 </body>
 </html>

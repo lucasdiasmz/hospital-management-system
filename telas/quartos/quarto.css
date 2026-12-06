@@ -293,3 +293,126 @@ h1 {
 
 .selo--ocupado { background: #f6dede; color: #3b2a2a; }
 .selo--disponivel { background: #dcebe1; color: #1f3a2b; }
+/* ----- Sprint 3: dados vindos da API ----- */
+[hidden] { display: none !important; }
+
+.filtro-select {
+  height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #cdd6e0;
+  border-radius: 8px;
+  color: #6b7a8c;
+}
+
+.filtro-select .ic { width: 18px; height: 18px; }
+
+.filtro-select select,
+.acoes select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1f2d3d;
+  cursor: pointer;
+}
+
+.acoes select {
+  font-size: 11px;
+  border: 1px solid #cdd6e0;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.tabela td.vazio {
+  text-align: center;
+  color: #6b7a8c;
+}
+
+.mensagem {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8dcdc;
+  color: #5c1f1f;
+}
+
+.mensagem--sucesso {
+  background: #dcebe1;
+  color: #1f3a2b;
+}
+
+.painel {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid #cdd6e0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  color: #1f2d3d;
+}
+
+.painel h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.painel__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.painel label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #6b7a8c;
+}
+
+.painel input,
+.painel select {
+  height: 34px;
+  min-width: 140px;
+  padding: 0 10px;
+  border: 1px solid #cdd6e0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1f2d3d;
+  background: #fff;
+}
+
+.painel ol,
+.painel ul {
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+.painel__fechar {
+  margin-top: 12px;
+  border: none;
+  background: none;
+  color: #4a6078;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.selo--parcialmente_ocupado { background: #f7ecc8; color: #4a3b12; }
+.selo--lotado { background: #f6dede; color: #3b2a2a; }
+.selo--indisponivel { background: #e3e7ec; color: #33414f; }
+
+.painel .btn {
+  width: auto;
+  margin-top: 0;
+  padding: 0 16px;
+  white-space: nowrap;
+}

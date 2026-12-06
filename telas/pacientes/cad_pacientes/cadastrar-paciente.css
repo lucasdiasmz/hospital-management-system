@@ -224,3 +224,26 @@ h1 {
 }
 
 .btn--salvar:hover { background: #3d5166; }
+/* ----- Sprint 3: mensagens da API ----- */
+[hidden] { display: none !important; }
+
+.mensagem {
+  margin: 16px 0 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8dcdc;
+  color: #5c1f1f;
+}
+
+.mensagem--sucesso {
+  background: #dcebe1;
+  color: #1f3a2b;
+}
+
+.dica {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #6b7a8c;
+}

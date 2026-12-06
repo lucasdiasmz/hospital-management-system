@@ -1,6 +1,8 @@
 package br.pucminas.hospitalvida.controller;
 
+import br.pucminas.hospitalvida.model.Internacao;
 import br.pucminas.hospitalvida.model.Paciente;
+import br.pucminas.hospitalvida.service.InternacaoService;
 import br.pucminas.hospitalvida.service.PacienteService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -22,9 +24,11 @@ import java.util.List;
 public class PacienteController {
 
     private final PacienteService service;
+    private final InternacaoService internacaoService;
 
-    public PacienteController(PacienteService service) {
+    public PacienteController(PacienteService service, InternacaoService internacaoService) {
         this.service = service;
+        this.internacaoService = internacaoService;
     }
 
     @GetMapping
@@ -35,6 +39,12 @@ public class PacienteController {
     @GetMapping("/{id}")
     public Paciente buscar(@PathVariable Long id) {
         return service.buscarPorId(id);
+    }
+
+    /** Histórico de internações do paciente (Sprint 3, Pessoa 2). */
+    @GetMapping("/{id}/internacoes")
+    public List<Internacao> internacoes(@PathVariable Long id) {
+        return internacaoService.doPaciente(id);
     }
 
     @PostMapping

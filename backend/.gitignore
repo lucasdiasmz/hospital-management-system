@@ -8,3 +8,6 @@ target/
 .settings/
 .project
 .classpath
+
+# Banco H2 em arquivo (Sprint 3)
+data/

@@ -53,89 +53,84 @@
 
         <div class="cabecalho">
           <h1>Quartos</h1>
-          <a href="#" class="btn btn--primario">
+          <button type="button" id="btnNovoQuarto" class="btn btn--primario">
             <svg class="ic"><use href="#i-plus"/></svg> Novo Quarto
-          </a>
+          </button>
         </div>
 
         <div class="filtros">
           <div class="campo-busca">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input type="text" placeholder="Buscar por número, andar...">
+            <input type="text" id="busca" placeholder="Buscar por número, andar...">
           </div>
-          <button class="btn btn--claro" type="button">
-            <svg class="ic"><use href="#i-filter"/></svg> Filtros
-          </button>
+          <label class="filtro-select">
+            <svg class="ic"><use href="#i-filter"/></svg>
+            <select id="filtroSituacao" aria-label="Filtrar por situação">
+              <option value="">Todas as situações</option>
+              <option value="DISPONIVEL">Disponível</option>
+              <option value="PARCIALMENTE_OCUPADO">Parcialmente ocupado</option>
+              <option value="LOTADO">Lotado</option>
+              <option value="INDISPONIVEL">Bloqueado</option>
+            </select>
+          </label>
+          <label class="filtro-select">
+            <select id="filtroTipo" aria-label="Filtrar por tipo">
+              <option value="">Todos os tipos</option>
+              <option value="ENFERMARIA">Enfermaria</option>
+              <option value="APARTAMENTO">Apartamento</option>
+              <option value="UTI">UTI</option>
+              <option value="ISOLAMENTO">Isolamento</option>
+            </select>
+          </label>
         </div>
+
+        <p id="mensagem" class="mensagem" hidden></p>
+
+        <section id="painelNovoQuarto" class="painel" hidden>
+          <h2>Novo quarto</h2>
+          <form id="formQuarto" class="painel__linha">
+            <label>Número *
+              <input type="text" id="numero" placeholder="Ex.: 101" required>
+            </label>
+            <label>Andar *
+              <input type="number" id="andar" min="0" value="1" required>
+            </label>
+            <label>Tipo *
+              <select id="tipo" required>
+                <option value="ENFERMARIA">Enfermaria (até 6 leitos)</option>
+                <option value="APARTAMENTO">Apartamento (até 2 leitos)</option>
+                <option value="UTI">UTI (até 10 leitos)</option>
+                <option value="ISOLAMENTO">Isolamento (1 leito)</option>
+              </select>
+            </label>
+            <label>Leitos *
+              <input type="number" id="capacidade" min="1" value="1" required>
+            </label>
+            <button type="submit" class="btn btn--claro">Salvar quarto</button>
+          </form>
+          <button type="button" class="painel__fechar" data-fechar="painelNovoQuarto">Fechar</button>
+        </section>
 
         <table class="tabela">
           <thead>
             <tr>
               <th>Número</th>
               <th>Andar</th>
-              <th>Capacidade</th>
+              <th>Tipo</th>
+              <th>Ocupação</th>
               <th>Situação</th>
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>101</td>
-              <td>1º</td>
-              <td>2</td>
-              <td><span class="selo selo--ocupado">Ocupado</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações do quarto 101">...</button></td>
-            </tr>
-            <tr>
-              <td>102</td>
-              <td>1º</td>
-              <td>2</td>
-              <td><span class="selo selo--disponivel">Disponível</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações do quarto 102">...</button></td>
-            </tr>
-            <tr>
-              <td>103</td>
-              <td>1º</td>
-              <td>1</td>
-              <td><span class="selo selo--disponivel">Disponível</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações do quarto 103">...</button></td>
-            </tr>
-            <tr>
-              <td>201</td>
-              <td>2º</td>
-              <td>3</td>
-              <td><span class="selo selo--ocupado">Ocupado</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações do quarto 201">...</button></td>
-            </tr>
-            <tr>
-              <td>202</td>
-              <td>2º</td>
-              <td>2</td>
-              <td><span class="selo selo--disponivel">Disponível</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações do quarto 202">...</button></td>
-            </tr>
-            <tr>
-              <td>203</td>
-              <td>2º</td>
-              <td>3</td>
-              <td><span class="selo selo--ocupado">Ocupado</span></td>
-              <td class="acoes"><button type="button" aria-label="Ações do quarto 203">...</button></td>
-            </tr>
+          <tbody id="corpoTabela">
+            <tr><td colspan="6" class="vazio">Carregando quartos...</td></tr>
           </tbody>
         </table>
-
-        <nav class="paginacao">
-          <a href="#" class="seta">&lt;</a>
-          <a href="#" class="pag ativa">1</a>
-          <a href="#" class="pag">2</a>
-          <a href="#" class="pag">3</a>
-          <a href="#" class="pag">4</a>
-          <a href="#" class="pag">5</a>
-          <a href="#" class="seta">&gt;</a>
-        </nav>
       </main>
     </div>
 
   </div>
+  <script src="../api.js"></script>
+  <script src="quarto.js"></script>
 </body>
 </html>

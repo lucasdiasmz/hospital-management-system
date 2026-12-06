@@ -2,9 +2,15 @@ package br.pucminas.hospitalvida.model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import br.pucminas.hospitalvida.exception.RegraNegocioException;
 import br.pucminas.hospitalvida.model.enums.StatusInternacao;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -14,8 +20,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 
-/** Mantém a ocupação do quarto em dia ao iniciar, dar alta, cancelar ou transferir. */
+/**
+ * Mantém a ocupação do quarto em dia ao iniciar, dar alta, cancelar ou transferir,
+ * e guarda cada quarto por onde o paciente passou (MovimentacaoInternacao).
+ */
 @Entity
 public class Internacao {
 
@@ -45,6 +56,11 @@ public class Internacao {
     @JoinColumn(name = "quarto_id")
     private Quarto quarto;
 
+    @JsonIgnore
+    @OneToMany(mappedBy = "internacao", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("dataEntrada ASC, id ASC")
+    private List<MovimentacaoInternacao> movimentacoes = new ArrayList<>();
+
     protected Internacao() {
         // exigido pelo JPA
     }
@@ -71,6 +87,7 @@ public class Internacao {
         quarto.ocupar();
         this.dataEntrada = LocalDateTime.now();
         this.status = StatusInternacao.ATIVA;
+        movimentacoes.add(new MovimentacaoInternacao(this, quarto, dataEntrada));
     }
 
     public void registrarAlta(LocalDate data) {
@@ -79,6 +96,7 @@ public class Internacao {
         exigir(!data.isBefore(dataEntrada.toLocalDate()), "A data de alta não pode ser anterior à data de entrada.");
         exigir(!data.isAfter(LocalDate.now()), "A data de alta não pode estar no futuro.");
         quarto.liberar();
+        encerrarMovimentacaoAtual(data.isEqual(LocalDate.now()) ? LocalDateTime.now() : data.atStartOfDay());
         this.dataEfetivaAlta = data;
         this.status = StatusInternacao.ENCERRADA;
     }
@@ -86,6 +104,7 @@ public class Internacao {
     public void cancelar() {
         exigir(estaAtiva(), "Só é possível cancelar uma internação ativa.");
         quarto.liberar();
+        encerrarMovimentacaoAtual(LocalDateTime.now());
         this.status = StatusInternacao.CANCELADA;
     }
 
@@ -98,7 +117,16 @@ public class Internacao {
         exigirJustificativaSeNecessario(novoQuarto);
         novoQuarto.ocupar();
         quarto.liberar();
+        LocalDateTime agora = LocalDateTime.now();
+        encerrarMovimentacaoAtual(agora);
+        movimentacoes.add(new MovimentacaoInternacao(this, novoQuarto, agora));
         this.quarto = novoQuarto;
+    }
+
+    private void encerrarMovimentacaoAtual(LocalDateTime saida) {
+        movimentacoes.stream()
+                .filter(MovimentacaoInternacao::estaEmAndamento)
+                .forEach(m -> m.encerrar(saida));
     }
 
     public boolean estaAtiva() {
@@ -150,5 +178,10 @@ public class Internacao {
 
     public Quarto getQuarto() {
         return quarto;
+    }
+
+    /** Quartos por onde o paciente passou nesta internação, do primeiro ao atual. */
+    public List<MovimentacaoInternacao> getMovimentacoes() {
+        return Collections.unmodifiableList(movimentacoes);
     }
 }
