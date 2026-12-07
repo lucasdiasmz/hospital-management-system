@@ -1,6 +1,7 @@
 package br.pucminas.hospitalvida.service;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,10 +30,13 @@ public class QuartoService {
     /** Filtros opcionais. Ex.: ?tipo=UTI&comVaga=true lista as UTIs com leito livre. */
     @Transactional(readOnly = true)
     public List<Quarto> listar(SituacaoQuarto situacao, TipoQuarto tipo, Boolean comVaga) {
+        Predicate<Quarto> possuiVaga = Quarto::possuiVaga;
+        Predicate<Quarto> filtro = comVaga == null ? quarto -> true
+                : comVaga ? possuiVaga : possuiVaga.negate();
+        filtro = filtro.and(quarto -> situacao == null || quarto.getSituacao() == situacao)
+                .and(quarto -> tipo == null || quarto.getTipo() == tipo);
         return repository.findAll().stream()
-                .filter(q -> situacao == null || q.getSituacao() == situacao)
-                .filter(q -> tipo == null || q.getTipo() == tipo)
-                .filter(q -> comVaga == null || q.possuiVaga() == comVaga)
+                .filter(filtro)
                 .toList();
     }
 

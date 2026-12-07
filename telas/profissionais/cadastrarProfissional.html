@@ -52,7 +52,7 @@
         <div class="breadcrumb">Profissionais / Cadastrar</div>
         <h1>Cadastrar Profissional</h1>
 
-        <form class="formulario" action="#" method="post">
+        <form class="formulario" id="formularioProfissional">
           <div class="campo">
             <label for="nome">Nome *</label>
             <input type="text" id="nome" name="nome" placeholder="Digite o nome completo" required>
@@ -64,35 +64,61 @@
           </div>
 
           <div class="campo">
-            <label for="especialidade">Especialidade *</label>
-            <select id="especialidade" name="especialidade" required>
-              <option value="" selected disabled hidden>Selecione a especialidade</option>
-              <option>Clínico Geral</option>
-              <option>Cirurgião</option>
-              <option>Cardiologia</option>
-              <option>Ortopedia</option>
-              <option>Pediatria</option>
+            <label for="categoria">Categoria *</label>
+            <select id="categoria" name="categoria" required>
+              <option value="" selected disabled hidden>Selecione a categoria</option>
+              <option value="CLINICO_GERAL">Clínico geral</option>
+              <option value="ESPECIALISTA">Especialista</option>
+              <option value="CIRURGIAO">Cirurgião</option>
             </select>
           </div>
 
-          <div class="campo">
-            <label for="telefone">Telefone *</label>
-            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+          <div class="campo" id="campoEspecialidade" hidden>
+            <label for="especialidade">Especialidade *</label>
+            <select id="especialidade" name="especialidade">
+              <option value="" selected disabled hidden>Selecione a especialidade</option>
+              <option value="CARDIOLOGIA">Cardiologia</option>
+              <option value="NEUROLOGIA">Neurologia</option>
+              <option value="ORTOPEDIA">Ortopedia</option>
+              <option value="PEDIATRIA">Pediatria</option>
+              <option value="DERMATOLOGIA">Dermatologia</option>
+              <option value="GINECOLOGIA">Ginecologia</option>
+              <option value="ONCOLOGIA">Oncologia</option>
+              <option value="PSIQUIATRIA">Psiquiatria</option>
+            </select>
+          </div>
+
+          <div class="campo" id="campoAreaCirurgica" hidden>
+            <label for="areaCirurgica">Área cirúrgica *</label>
+            <input type="text" id="areaCirurgica" name="areaCirurgica" placeholder="Ex.: Cirurgia geral">
+          </div>
+
+          <div class="campo" id="campoRqe" hidden>
+            <label for="rqe">RQE *</label>
+            <input type="text" id="rqe" name="rqe" placeholder="Digite o RQE">
           </div>
 
           <div class="campo">
-            <label for="email">E-mail *</label>
-            <input type="email" id="email" name="email" placeholder="exemplo@dominio.com" required>
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
           </div>
 
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="exemplo@dominio.com">
+          </div>
+
+          <p id="mensagem" class="mensagem" role="status" hidden></p>
           <div class="botoes">
             <a href="profissional.html" class="btn btn--cancelar">Cancelar</a>
-            <button type="submit" class="btn btn--salvar">Salvar</button>
+            <button type="submit" id="botaoSalvar" class="btn btn--salvar">Salvar</button>
           </div>
         </form>
       </main>
     </div>
 
   </div>
+  <script src="../api.js"></script>
+  <script src="cadastrarProfissional.js"></script>
 </body>
 </html>

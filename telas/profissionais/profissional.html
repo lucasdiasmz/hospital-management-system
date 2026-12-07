@@ -61,67 +61,43 @@
         <div class="filtros">
           <div class="campo-busca">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input type="text" placeholder="Buscar por nome, registro, especialidade...">
+            <input type="text" id="busca" placeholder="Buscar por nome, registro, especialidade...">
           </div>
-          <button class="btn btn--claro" type="button">
-            <svg class="ic"><use href="#i-filter"/></svg> Filtros
-          </button>
+          <label class="filtro-select">
+            <svg class="ic"><use href="#i-filter"/></svg>
+            <select id="filtroCategoria" aria-label="Filtrar por categoria">
+              <option value="">Todas as categorias</option>
+              <option value="CLINICO_GERAL">Clínico geral</option>
+              <option value="ESPECIALISTA">Especialista</option>
+              <option value="CIRURGIAO">Cirurgião</option>
+            </select>
+          </label>
         </div>
+
+        <p id="mensagem" class="mensagem" hidden></p>
 
         <table class="tabela">
           <thead>
             <tr>
               <th>Nome</th>
               <th>Registro</th>
-              <th>Especialidade</th>
+              <th>Categoria / atuação</th>
               <th>Telefone</th>
               <th>E-mail</th>
+              <th>Situação</th>
+              <th>Ações</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Dr. Rafael Costa</td>
-              <td>CRM 12345</td>
-              <td>Clínico Geral</td>
-              <td>(31) 98765-4321</td>
-              <td>rafael@...</td>
-            </tr>
-            <tr>
-              <td>Dra. Fernanda Lima</td>
-              <td>CRM 54321</td>
-              <td>Cardiologia</td>
-              <td>(31) 91234-5678</td>
-              <td>fernanda@...</td>
-            </tr>
-            <tr>
-              <td>Dr. Marcos Alves</td>
-              <td>CRM 67890</td>
-              <td>Ortopedia</td>
-              <td>(31) 99876-5432</td>
-              <td>marcos@...</td>
-            </tr>
-            <tr>
-              <td>Dra. Juliana Rocha</td>
-              <td>CRM 11223</td>
-              <td>Pediatria</td>
-              <td>(31) 94567-7890</td>
-              <td>juliana@...</td>
-            </tr>
+          <tbody id="corpoTabela">
+            <tr><td colspan="7" class="vazio">Carregando profissionais...</td></tr>
           </tbody>
         </table>
-
-        <nav class="paginacao">
-          <a href="#" class="seta">&lt;</a>
-          <a href="#" class="pag ativa">1</a>
-          <a href="#" class="pag">2</a>
-          <a href="#" class="pag">3</a>
-          <a href="#" class="pag">4</a>
-          <a href="#" class="pag">5</a>
-          <a href="#" class="seta">&gt;</a>
-        </nav>
       </main>
     </div>
 
   </div>
+
+  <script src="../api.js"></script>
+  <script src="profissional.js"></script>
 </body>
 </html>

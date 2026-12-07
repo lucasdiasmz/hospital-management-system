@@ -9,8 +9,7 @@ import br.pucminas.hospitalvida.model.Atendimento;
 
 /**
  * Enxerga todas as modalidades juntas (consultas, emergências e procedimentos),
- * porque estão na mesma tabela. Usado pela agenda para procurar conflitos de horário.
- * Responsável: Pessoa 1 (Sprint 3).
+ * porque estão na mesma tabela. Usado pela agenda, pela listagem unificada e pelos indicadores.
  */
 public interface AtendimentoRepository extends JpaRepository<Atendimento, Long> {
 

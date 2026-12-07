@@ -33,10 +33,10 @@ public class ProcedimentoService {
     /** Filtros opcionais. Ex.: ?status=AGENDADO&cirurgiaoId=3 */
     @Transactional(readOnly = true)
     public List<ProcedimentoCirurgico> listar(StatusProcedimento status, Long cirurgiaoId, Long pacienteId) {
-        return repository.findAll().stream()
-                .filter(p -> status == null || p.getStatus() == status)
-                .filter(p -> cirurgiaoId == null || cirurgiaoId.equals(p.getProfissional().getId()))
-                .filter(p -> pacienteId == null || pacienteId.equals(p.getPaciente().getId()))
+        var filtro = FiltroAtendimento.naSituacao(status)
+                .and(FiltroAtendimento.doProfissional(cirurgiaoId))
+                .and(FiltroAtendimento.doPaciente(pacienteId));
+        return FiltroAtendimento.filtrar(repository.findAll(), filtro).stream()
                 .sorted(Comparator.comparing(ProcedimentoCirurgico::getData)
                         .thenComparing(ProcedimentoCirurgico::getHorario))
                 .toList();

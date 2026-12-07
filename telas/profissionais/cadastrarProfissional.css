@@ -141,6 +141,8 @@ h1 { margin-top: 15px; }
   margin-bottom: 24px;
 }
 
+.campo[hidden] { display: none; }
+
 .campo label {
   height: 14px;
   margin-bottom: 8px;
@@ -191,6 +193,9 @@ h1 { margin-top: 15px; }
   justify-content: flex-end;
   gap: 13px;
 }
+
+.mensagem { color: #9b1c1c; font-size: 13px; }
+.mensagem--sucesso { color: #18794e; }
 
 .btn {
   width: 101px;

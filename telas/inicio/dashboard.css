@@ -171,3 +171,32 @@ h1 {
 }
 
 .card__link:hover { text-decoration: underline; }
+
+.filtro-periodo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: #536273; }
+.filtro-periodo input { margin-left: 4px; padding: 5px 8px; border: 1px solid #c9d3de; border-radius: 6px; font: inherit; }
+.filtro-periodo button { padding: 6px 14px; border: 0; border-radius: 6px; background: #2b6cb0; color: #fff; font: inherit; cursor: pointer; }
+.card__detalhe { margin: 2px 0 0 7px; font-size: 11px; color: #6b7a8c; }
+
+.periodo-indicadores { margin-top: 8px; color: #6b7a8c; font-size: 13px; }
+
+.indicadores-detalhados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(214px, 1fr));
+  gap: 27px;
+  margin-top: 28px;
+}
+
+.indicadores-detalhados article {
+  padding: 18px;
+  border: 1px solid #c9d3de;
+  border-radius: 10px;
+}
+
+.indicadores-detalhados h2 { font-size: 16px; }
+.indicadores-detalhados ul { margin: 14px 0 0 18px; color: #536273; }
+.indicadores-detalhados li { margin: 7px 0; }
+.mensagem-indicadores { margin-top: 12px; color: #9b1c1c; }
+
+@media (max-width: 720px) {
+  .indicadores-detalhados { grid-template-columns: 1fr; }
+}

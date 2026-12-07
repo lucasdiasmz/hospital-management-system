@@ -18,7 +18,7 @@ import br.pucminas.hospitalvida.repository.EmergenciaRepository;
 public class EmergenciaService {
 
     /** Mais urgente primeiro; no empate, quem chegou antes. */
-    private static final Comparator<AtendimentoEmergencia> ORDEM_DA_FILA =
+    public static final Comparator<AtendimentoEmergencia> ORDEM_DA_FILA =
             Comparator.comparing(AtendimentoEmergencia::getPrioridade).reversed()
                     .thenComparing(AtendimentoEmergencia::getData)
                     .thenComparing(AtendimentoEmergencia::getHorario);

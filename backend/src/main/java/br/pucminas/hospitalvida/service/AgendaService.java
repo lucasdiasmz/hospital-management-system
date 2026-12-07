@@ -68,8 +68,8 @@ public class AgendaService {
      * Chamado pelos services antes do save (ConsultaService, ProcedimentoService).
      */
     public void verificarDisponibilidade(Atendimento novo) {
-        List<Atendimento> agenda = repository.findByDataBetween(novo.getData().minusDays(1), novo.getData());
-        verificarDisponibilidade(novo, agenda);
+        // Procedures have no maximum duration, so older and future start dates may still overlap.
+        verificarDisponibilidade(novo, repository.findAll());
     }
 
     /** Versão sem banco: recebe a agenda pronta. É a que os testes usam. */

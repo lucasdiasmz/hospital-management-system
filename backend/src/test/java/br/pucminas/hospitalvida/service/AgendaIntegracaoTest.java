@@ -109,6 +109,16 @@ class AgendaIntegracaoTest {
     }
 
     @Test
+    void procedimentoDeMaisDeUmDiaBloqueiaAReservaPosteriorDaMesmaSala() {
+        procedimentoService.agendar(new ProcedimentoRequest(AMANHA, DEZ_HORAS, joaoId, cirurgiaoId,
+                "Procedimento prolongado", TipoCirurgia.ELETIVA, null, "Sala 1", 6_000));
+
+        ProcedimentoRequest posterior = new ProcedimentoRequest(AMANHA.plusDays(2), DEZ_HORAS, mariaId,
+                outroCirurgiaoId, "Outro procedimento", TipoCirurgia.ELETIVA, null, "Sala 1", 120);
+        assertThrows(AtendimentoIndisponivelException.class, () -> procedimentoService.agendar(posterior));
+    }
+
+    @Test
     void recusaProfissionalIncompativelEExigeSala() {
         assertThrows(ProfissionalIncompativelException.class,
                 () -> procedimentoService.agendar(cirurgia(joaoId, clinicoId, "Sala 1")));

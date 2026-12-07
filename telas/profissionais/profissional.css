@@ -203,13 +203,32 @@ h1 {
   box-shadow: 0 0 0 3px rgba(74, 96, 120, 0.15);
 }
 
+.filtro-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #cdd6e0;
+  border-radius: 8px;
+  color: #6b7a8c;
+}
+
+.filtro-select select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1f2d3d;
+  font: inherit;
+}
+
 /* ----- Tabela ----- */
 .tabela {
-  margin-top: 98px;
+  margin-top: 24px;
   width: 100%;
   border-collapse: collapse;
   border: 1px solid #cdd6e0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .tabela th,
@@ -231,6 +250,20 @@ h1 {
 .tabela th:nth-child(2) { width: 14.9%; }
 .tabela th:nth-child(3) { width: 20.8%; }
 .tabela th:nth-child(4) { width: 18.8%; }
+
+.acao-profissional {
+  padding: 6px 9px;
+  border: 1px solid #cdd6e0;
+  border-radius: 6px;
+  background: #fff;
+  color: #2b6cb0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mensagem { margin-top: 12px; color: #9b1c1c; }
+.mensagem--sucesso { color: #18794e; }
+.vazio { text-align: center !important; color: #6b7a8c; }
 
 /* ----- Paginação ----- */
 .paginacao {

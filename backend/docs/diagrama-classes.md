@@ -1,4 +1,4 @@
-# Diagrama de Classes - Sprint 2
+# Diagrama de Classes - Sprint 3
 
 O GitHub renderiza os blocos Mermaid automaticamente; para exportar como imagem, use https://mermaid.live.
 O modelo da Sprint 1 está em [`docs/sprint1/`](../../docs/sprint1/).
@@ -107,6 +107,11 @@ classDiagram
         +getTipo()* String
         #podeReceberObservacoes()* boolean
         +registrarObservacoes(String) void
+        +getInicio() LocalDateTime
+        +getFim() LocalDateTime
+        +getDuracaoMinutos() int
+        +ocupaAgenda() boolean
+        +conflitaCom(Atendimento) boolean
     }
     class Consulta {
         <<abstract>>
@@ -137,6 +142,8 @@ classDiagram
         -TipoCirurgia tipoCirurgia
         -String observacoesPreOperatorias
         -String observacoesPosOperatorias
+        -String salaCirurgica
+        -Integer duracaoEstimadaMinutos
         -LocalDateTime inicioEfetivo
         -LocalDateTime fimEfetivo
         -StatusProcedimento status
@@ -237,9 +244,17 @@ classDiagram
         +transferir(Quarto) void
         +estaAtiva() boolean
     }
+    class MovimentacaoInternacao {
+        -Long id
+        -LocalDateTime dataEntrada
+        -LocalDateTime dataSaida
+        +estaEmAndamento() boolean
+    }
     Internacao "*" --> "1" Paciente
     Internacao "*" --> "1" Profissional : responsavel
     Internacao "*" --> "1" Quarto
+    Internacao "1" *-- "1..*" MovimentacaoInternacao : historico de quartos
+    MovimentacaoInternacao "*" --> "1" Quarto
 
     class TipoQuarto {
         <<enumeration>>
@@ -266,4 +281,98 @@ classDiagram
     Quarto --> TipoQuarto
     Quarto --> SituacaoQuarto
     Internacao --> StatusInternacao
+```
+
+## Serviços, filtros, indicadores e API
+
+```mermaid
+classDiagram
+    direction TB
+
+    class AtendimentoRepository {
+        <<interface>>
+        +findByDataBetween(LocalDate, LocalDate) List~Atendimento~
+    }
+    class AtendimentoService {
+        +listar(Long, Long, String, String, String) List~Atendimento~
+        -ordenacao(String) Comparator~Atendimento~
+    }
+    class FiltroAtendimento {
+        <<utility>>
+        +doPaciente(Long) Predicate~Atendimento~
+        +doProfissional(Long) Predicate~Atendimento~
+        +naSituacao(Enum) Predicate~Atendimento~
+        +naSituacao(String) Predicate~Atendimento~
+        +noPeriodo(LocalDate, LocalDate) Predicate~Atendimento~
+        +doTipo(String) Predicate~Atendimento~
+        +filtrar(List, Predicate) List
+    }
+    class IndicadorService {
+        +calcular(LocalDate, LocalDate) IndicadorResponse
+    }
+    class IndicadorResponse {
+        <<record>>
+        +long consultasConcluidas
+        +Map atendimentosPorModalidade
+        +long quartosDisponiveis
+        +long quartosOcupados
+        +Map atendimentosPorProfissional
+    }
+    class AtendimentoController {
+        +listar(Long, Long, String, String, String) List~Atendimento~
+    }
+    class IndicadorController {
+        +consultar(LocalDate, LocalDate) IndicadorResponse
+    }
+    class AgendaService {
+        +verificarDisponibilidade(Atendimento) void
+        +verificarDisponibilidade(Atendimento, List) void
+        +List~RegraConflito~ REGRAS
+    }
+    class RegraConflito {
+        <<record>>
+        +BiPredicate conflita
+        +BiFunction mensagem
+    }
+    class EmergenciaService {
+        +Comparator~AtendimentoEmergencia~ ORDEM_DA_FILA
+    }
+    class QuartoRepository {
+        <<interface>>
+    }
+    class QuartoService {
+        +listar(SituacaoQuarto, TipoQuarto, Boolean) List~Quarto~
+    }
+    class ConsultaService {
+        +listar(SituacaoConsulta, Long, Long) List~Consulta~
+    }
+    class ProcedimentoService {
+        +listar(StatusProcedimento, Long, Long) List~ProcedimentoCirurgico~
+    }
+    class InternacaoService {
+        +listar(StatusInternacao, Long) List~Internacao~
+        +historico(Long) List~MovimentacaoInternacao~
+    }
+    class AtendimentoIndisponivelException
+    class ProfissionalIncompativelException
+    class QuartoSemVagasException
+    class RegraNegocioException
+
+    AtendimentoController --> AtendimentoService
+    AtendimentoService --> AtendimentoRepository
+    AtendimentoService ..> FiltroAtendimento
+    AtendimentoService ..> EmergenciaService : usa comparator
+    IndicadorController --> IndicadorService
+    IndicadorService --> AtendimentoRepository
+    IndicadorService --> QuartoRepository
+    IndicadorService ..> IndicadorResponse
+    AgendaService --> AtendimentoRepository
+    AgendaService *-- RegraConflito
+    ConsultaService ..> FiltroAtendimento
+    ProcedimentoService ..> FiltroAtendimento
+    InternacaoService ..> Predicate~Internacao~
+    QuartoService --> QuartoRepository
+    AtendimentoIndisponivelException --|> RegraNegocioException
+    ProfissionalIncompativelException --|> RegraNegocioException
+    QuartoSemVagasException --|> RegraNegocioException
 ```
