@@ -44,10 +44,10 @@ public class ConsultaService {
     /** Filtros opcionais. Ex.: GET /consultas?situacao=AGENDADA&profissionalId=1 */
     @Transactional(readOnly = true)
     public List<Consulta> listar(SituacaoConsulta situacao, Long pacienteId, Long profissionalId) {
-        var filtro = br.pucminas.hospitalvida.service.FiltroAtendimento.naSituacao(situacao)
-                .and(br.pucminas.hospitalvida.service.FiltroAtendimento.doPaciente(pacienteId))
-                .and(br.pucminas.hospitalvida.service.FiltroAtendimento.doProfissional(profissionalId));
-        return br.pucminas.hospitalvida.service.FiltroAtendimento.filtrar(repository.findAll(), filtro).stream()
+        var filtro = FiltroAtendimento.naSituacao(situacao)
+                .and(FiltroAtendimento.doPaciente(pacienteId))
+                .and(FiltroAtendimento.doProfissional(profissionalId));
+        return FiltroAtendimento.filtrar(repository.findAll(), filtro).stream()
                 .sorted(Comparator.comparing(Consulta::getData).thenComparing(Consulta::getHorario))
                 .toList();
     }

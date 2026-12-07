@@ -23,31 +23,45 @@ function exibirErro(mensagem) {
   elemento.hidden = false;
 }
 
-async function carregarDashboard() {
-  const hoje = new Date();
-  const inicio = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
-  $("#periodoIndicadores").textContent =
-    `Indicadores de ${formatarData(dataLocal(inicio))} a ${formatarData(dataLocal(hoje))}`;
+function quantidade(mapa, chave) {
+  return (mapa && mapa[chave]) || 0;
+}
 
-  const consultas = api(`/indicadores?inicio=${dataLocal(inicio)}&fim=${dataLocal(hoje)}`);
-  const pacientes = api("/pacientes");
-  const profissionais = api("/profissionais");
-  const internacoes = api("/internacoes?status=ATIVA");
-  const [resIndicadores, resPacientes, resProfissionais, resInternacoes] = await Promise.all([
-    consultas, pacientes, profissionais, internacoes
-  ]);
-
-  if (resIndicadores.ok) {
-    const indicadores = resIndicadores.dados;
-    $("#consultasConcluidas").textContent = indicadores.consultasConcluidas;
-    $("#quartosOcupados").textContent = indicadores.quartosOcupados;
-    $("#quartosDisponiveis").textContent = indicadores.quartosDisponiveis;
-    atualizarLista("#atendimentosPorModalidade", indicadores.atendimentosPorModalidade);
-    atualizarLista("#atendimentosPorProfissional", indicadores.atendimentosPorProfissional);
-  } else {
-    exibirErro(resIndicadores.dados?.mensagem || "Não foi possível carregar os indicadores.");
+async function carregarIndicadores() {
+  const inicio = $("#inicioPeriodo").value;
+  const fim = $("#fimPeriodo").value;
+  $("#mensagemIndicadores").hidden = true;
+  if (!inicio || !fim) {
+    exibirErro("Informe as datas de início e fim do período.");
+    return;
   }
+  if (inicio > fim) {
+    exibirErro("A data de início não pode ser posterior à data de fim.");
+    return;
+  }
+  $("#periodoIndicadores").textContent = `Indicadores de ${formatarData(inicio)} a ${formatarData(fim)}`;
 
+  const resposta = await api(`/indicadores?inicio=${inicio}&fim=${fim}`);
+  if (!resposta.ok) {
+    exibirErro(resposta.dados?.mensagem || "Não foi possível carregar os indicadores.");
+    return;
+  }
+  const indicadores = resposta.dados;
+  $("#consultasConcluidas").textContent = indicadores.consultasConcluidas;
+  $("#quartosOcupados").textContent = indicadores.quartosOcupados;
+  $("#quartosDisponiveis").textContent = indicadores.quartosDisponiveis;
+  const porSituacao = indicadores.quartosPorSituacao;
+  $("#quartosDetalhe").textContent =
+    `${quantidade(porSituacao, "DISPONIVEL")} vazio(s), ${quantidade(porSituacao, "PARCIALMENTE_OCUPADO")} `
+    + `parcialmente ocupado(s), ${indicadores.quartosIndisponiveis} bloqueado(s)`;
+  atualizarLista("#atendimentosPorModalidade", indicadores.atendimentosPorModalidade);
+  atualizarLista("#atendimentosPorProfissional", indicadores.atendimentosPorProfissional);
+}
+
+async function carregarTotais() {
+  const [resPacientes, resProfissionais, resInternacoes] = await Promise.all([
+    api("/pacientes"), api("/profissionais"), api("/internacoes?status=ATIVA")
+  ]);
   if (resPacientes.ok) $("#totalPacientes").textContent = resPacientes.dados.length;
   if (resProfissionais.ok) $("#totalProfissionais").textContent = resProfissionais.dados.length;
   if (resInternacoes.ok) $("#internacoesAtivas").textContent = resInternacoes.dados.length;
@@ -59,4 +73,14 @@ async function carregarDashboard() {
   }
 }
 
-carregarDashboard();
+// Período padrão: do dia 1º do mês até hoje.
+const hoje = new Date();
+$("#inicioPeriodo").value = dataLocal(new Date(hoje.getFullYear(), hoje.getMonth(), 1));
+$("#fimPeriodo").value = dataLocal(hoje);
+$("#formPeriodo").addEventListener("submit", event => {
+  event.preventDefault();
+  carregarIndicadores();
+});
+
+carregarIndicadores();
+carregarTotais();

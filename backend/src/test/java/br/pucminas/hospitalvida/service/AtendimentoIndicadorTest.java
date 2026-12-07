@@ -106,6 +106,9 @@ class AtendimentoIndicadorTest {
         assertTrue(FiltroAtendimento.naSituacao(StatusEmergencia.AGUARDANDO).test(emergencia));
         assertTrue(FiltroAtendimento.naSituacao(StatusProcedimento.AGENDADO).test(procedimento));
         assertFalse(FiltroAtendimento.naSituacao(StatusEmergencia.AGUARDANDO).test(procedimento));
+        assertTrue(FiltroAtendimento.naSituacao("aguardando").test(emergencia));
+        assertTrue(FiltroAtendimento.naSituacao((String) null).test(procedimento));
+        assertEquals(StatusProcedimento.AGENDADO, FiltroAtendimento.situacaoDe(procedimento));
         assertEquals(1, atendimentoService.listar(pacienteId, null, null, null, "AGUARDANDO").size());
         assertEquals("EMERGENCIA",
                 atendimentoService.listar(pacienteId, null, null, null, "AGUARDANDO").get(0).getTipo());
@@ -148,14 +151,25 @@ class AtendimentoIndicadorTest {
 
         var disponivel = quartoService.cadastrar(new QuartoRequest("IND-101", 1, TipoQuarto.ENFERMARIA, 2));
         var ocupado = quartoService.cadastrar(new QuartoRequest("IND-102", 1, TipoQuarto.ENFERMARIA, 1));
+        var parcial = quartoService.cadastrar(new QuartoRequest("IND-103", 1, TipoQuarto.ENFERMARIA, 2));
+        var bloqueado = quartoService.cadastrar(new QuartoRequest("IND-104", 1, TipoQuarto.ENFERMARIA, 2));
+        quartoService.bloquear(bloqueado.getId());
         internacaoService.internar(new InternacaoRequest(pacienteId, profissionalId, ocupado.getId(), null, "Observação"));
+        Long outroPacienteId = cadastrarPaciente("Bruno Exemplo", "111.444.777-35");
+        internacaoService.internar(new InternacaoRequest(outroPacienteId, profissionalId, parcial.getId(), null, "Observação"));
 
         var indicadores = indicadorService.calcular(hoje, hoje.plusDays(1));
         assertEquals(1, indicadores.consultasConcluidas());
         assertEquals(1L, indicadores.atendimentosPorModalidade().get("ROTINA"));
         assertEquals(1L, indicadores.atendimentosPorModalidade().get("EMERGENCIA"));
-        assertEquals(1, indicadores.quartosDisponiveis());
+        // Cada quarto entra em uma só contagem: o parcialmente ocupado conta como disponível, não como ocupado.
+        assertEquals(2, indicadores.quartosDisponiveis());
         assertEquals(1, indicadores.quartosOcupados());
+        assertEquals(1, indicadores.quartosIndisponiveis());
+        assertEquals(4, indicadores.quartosDisponiveis() + indicadores.quartosOcupados()
+                + indicadores.quartosIndisponiveis());
+        assertEquals(1L, indicadores.quartosPorSituacao().get("PARCIALMENTE_OCUPADO"));
+        assertEquals(1L, indicadores.quartosPorSituacao().get("DISPONIVEL"));
         assertTrue(indicadores.atendimentosPorProfissional().containsKey("Dra. Clínica (" + profissionalId + ")"));
         assertTrue(indicadores.atendimentosPorProfissional().containsKey("Sem profissional"));
         assertTrue(disponivel.possuiVaga());

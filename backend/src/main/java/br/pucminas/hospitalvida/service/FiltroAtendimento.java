@@ -24,40 +24,37 @@ public final class FiltroAtendimento {
                 || atendimento.getProfissional() != null && id.equals(atendimento.getProfissional().getId());
     }
 
-    public static Predicate<Atendimento> naSituacao(Enum<?> situacao) {
-        return atendimento -> {
-            if (situacao == null) {
-                return true;
-            }
-            if (atendimento instanceof Consulta consulta) {
-                return situacao.equals(consulta.getSituacao());
-            }
-            if (atendimento instanceof AtendimentoEmergencia emergencia) {
-                return situacao.equals(emergencia.getStatus());
-            }
-            if (atendimento instanceof ProcedimentoCirurgico procedimento) {
-                return situacao.equals(procedimento.getStatus());
-            }
-            return false;
-        };
+    /**
+     * Situação de qualquer modalidade: consulta (SituacaoConsulta), emergência (StatusEmergencia)
+     * ou procedimento (StatusProcedimento). É a única regra que sabe onde cada modalidade guarda a situação.
+     */
+    public static Enum<?> situacaoDe(Atendimento atendimento) {
+        if (atendimento instanceof Consulta consulta) {
+            return consulta.getSituacao();
+        }
+        if (atendimento instanceof AtendimentoEmergencia emergencia) {
+            return emergencia.getStatus();
+        }
+        if (atendimento instanceof ProcedimentoCirurgico procedimento) {
+            return procedimento.getStatus();
+        }
+        return null;
     }
 
+    /** Situação pelo nome (ex.: "AGENDADA", "aguardando"); vazio ou null não filtra. */
     public static Predicate<Atendimento> naSituacao(String situacao) {
         return atendimento -> {
             if (situacao == null || situacao.isBlank()) {
                 return true;
             }
-            if (atendimento instanceof Consulta consulta) {
-                return situacao.equalsIgnoreCase(consulta.getSituacao().name());
-            }
-            if (atendimento instanceof AtendimentoEmergencia emergencia) {
-                return situacao.equalsIgnoreCase(emergencia.getStatus().name());
-            }
-            if (atendimento instanceof ProcedimentoCirurgico procedimento) {
-                return situacao.equalsIgnoreCase(procedimento.getStatus().name());
-            }
-            return false;
+            Enum<?> atual = situacaoDe(atendimento);
+            return atual != null && situacao.equalsIgnoreCase(atual.name());
         };
+    }
+
+    /** Mesmo filtro, recebendo o enum direto (ex.: SituacaoConsulta.AGENDADA). */
+    public static Predicate<Atendimento> naSituacao(Enum<?> situacao) {
+        return naSituacao(situacao == null ? null : situacao.name());
     }
 
     public static Predicate<Atendimento> noPeriodo(LocalDate inicio, LocalDate fim) {

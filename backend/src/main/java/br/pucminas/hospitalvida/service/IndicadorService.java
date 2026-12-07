@@ -15,6 +15,7 @@ import br.pucminas.hospitalvida.model.Atendimento;
 import br.pucminas.hospitalvida.model.Consulta;
 import br.pucminas.hospitalvida.model.Quarto;
 import br.pucminas.hospitalvida.model.enums.SituacaoConsulta;
+import br.pucminas.hospitalvida.model.enums.SituacaoQuarto;
 import br.pucminas.hospitalvida.repository.AtendimentoRepository;
 import br.pucminas.hospitalvida.repository.QuartoRepository;
 
@@ -55,11 +56,19 @@ public class IndicadorService {
         Map<String, Long> porProfissional = atendimentos.stream()
                 .collect(Collectors.groupingBy(profissional, Collectors.counting()));
 
-        List<Quarto> quartos = quartoRepository.findAll();
-        long quartosDisponiveis = quartos.stream().filter(Quarto::possuiVaga).count();
-        long quartosOcupados = quartos.stream().filter(quarto -> quarto.getOcupacaoAtual() > 0).count();
+        Function<Quarto, String> situacaoDoQuarto = quarto -> quarto.getSituacao().name();
+        Map<String, Long> quartosPorSituacao = quartoRepository.findAll().stream()
+                .collect(Collectors.groupingBy(situacaoDoQuarto, Collectors.counting()));
+        long quartosDisponiveis = contar(quartosPorSituacao, SituacaoQuarto.DISPONIVEL)
+                + contar(quartosPorSituacao, SituacaoQuarto.PARCIALMENTE_OCUPADO);
+        long quartosOcupados = contar(quartosPorSituacao, SituacaoQuarto.LOTADO);
+        long quartosIndisponiveis = contar(quartosPorSituacao, SituacaoQuarto.INDISPONIVEL);
 
         return new IndicadorResponse(consultasConcluidas, porModalidade, quartosDisponiveis, quartosOcupados,
-                porProfissional);
+                quartosIndisponiveis, quartosPorSituacao, porProfissional);
+    }
+
+    private static long contar(Map<String, Long> porSituacao, SituacaoQuarto situacao) {
+        return porSituacao.getOrDefault(situacao.name(), 0L);
     }
 }

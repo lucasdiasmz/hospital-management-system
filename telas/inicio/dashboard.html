@@ -50,6 +50,11 @@
       <main class="conteudo">
         <div class="breadcrumb">Início / Dashboard</div>
         <h1>Bem-vindo(a), Usuário!</h1>
+        <form id="formPeriodo" class="filtro-periodo">
+          <label>De <input type="date" id="inicioPeriodo" required></label>
+          <label>até <input type="date" id="fimPeriodo" required></label>
+          <button type="submit">Atualizar</button>
+        </form>
         <p id="periodoIndicadores" class="periodo-indicadores"></p>
 
         <section class="cards">
@@ -78,14 +83,15 @@
           </article>
 
           <article class="card">
-            <h2 class="card__titulo"><svg class="ic"><use href="#i-bed"/></svg> Quartos ocupados</h2>
+            <h2 class="card__titulo"><svg class="ic"><use href="#i-bed"/></svg> Quartos lotados</h2>
             <p class="card__numero" id="quartosOcupados">-</p>
             <a href="../quartos/quarto.html" class="card__link">Ver quartos</a>
           </article>
 
           <article class="card">
-            <h2 class="card__titulo"><svg class="ic"><use href="#i-bed"/></svg> Quartos disponíveis</h2>
+            <h2 class="card__titulo"><svg class="ic"><use href="#i-bed"/></svg> Quartos com vaga</h2>
             <p class="card__numero" id="quartosDisponiveis">-</p>
+            <p class="card__detalhe" id="quartosDetalhe"></p>
             <a href="../quartos/quarto.html" class="card__link">Ver quartos</a>
           </article>
         </section>

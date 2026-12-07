@@ -172,6 +172,11 @@ h1 {
 
 .card__link:hover { text-decoration: underline; }
 
+.filtro-periodo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: #536273; }
+.filtro-periodo input { margin-left: 4px; padding: 5px 8px; border: 1px solid #c9d3de; border-radius: 6px; font: inherit; }
+.filtro-periodo button { padding: 6px 14px; border: 0; border-radius: 6px; background: #2b6cb0; color: #fff; font: inherit; cursor: pointer; }
+.card__detalhe { margin: 2px 0 0 7px; font-size: 11px; color: #6b7a8c; }
+
 .periodo-indicadores { margin-top: 8px; color: #6b7a8c; font-size: 13px; }
 
 .indicadores-detalhados {
