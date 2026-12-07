@@ -18,6 +18,11 @@ public class MedicoClinicoGeral extends Profissional {
     }
 
     @Override
+    public String getAreaAtuacao() {
+        return "Clínica geral";
+    }
+
+    @Override
     public CategoriaProfissional getCategoria() {
         return CategoriaProfissional.CLINICO_GERAL;
     }

@@ -63,6 +63,9 @@ public abstract class Profissional {
 
     public abstract CategoriaProfissional getCategoria();
 
+    /** Especialidade de atuação, presente em todo profissional (campo "areaAtuacao" do JSON). */
+    public abstract String getAreaAtuacao();
+
     /** Por padrão, ninguém realiza consulta de rotina; o clínico geral sobrescreve. */
     public boolean podeRealizarConsultaRotina() {
         return false;

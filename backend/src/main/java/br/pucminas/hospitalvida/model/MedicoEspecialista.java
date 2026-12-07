@@ -26,6 +26,11 @@ public class MedicoEspecialista extends Profissional {
     }
 
     @Override
+    public String getAreaAtuacao() {
+        return especialidade == null ? null : especialidade.name();
+    }
+
+    @Override
     public CategoriaProfissional getCategoria() {
         return CategoriaProfissional.ESPECIALISTA;
     }

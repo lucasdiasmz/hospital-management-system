@@ -1,7 +1,9 @@
 package br.pucminas.hospitalvida.controller;
 
+import br.pucminas.hospitalvida.dto.HistoricoPacienteResponse;
 import br.pucminas.hospitalvida.model.Internacao;
 import br.pucminas.hospitalvida.model.Paciente;
+import br.pucminas.hospitalvida.service.HistoricoPacienteService;
 import br.pucminas.hospitalvida.service.InternacaoService;
 import br.pucminas.hospitalvida.service.PacienteService;
 import jakarta.validation.Valid;
@@ -25,10 +27,13 @@ public class PacienteController {
 
     private final PacienteService service;
     private final InternacaoService internacaoService;
+    private final HistoricoPacienteService historicoService;
 
-    public PacienteController(PacienteService service, InternacaoService internacaoService) {
+    public PacienteController(PacienteService service, InternacaoService internacaoService,
+                              HistoricoPacienteService historicoService) {
         this.service = service;
         this.internacaoService = internacaoService;
+        this.historicoService = historicoService;
     }
 
     @GetMapping
@@ -45,6 +50,12 @@ public class PacienteController {
     @GetMapping("/{id}/internacoes")
     public List<Internacao> internacoes(@PathVariable Long id) {
         return internacaoService.doPaciente(id);
+    }
+
+    /** Histórico médico: atendimentos, internações e observações registradas. */
+    @GetMapping("/{id}/historico")
+    public HistoricoPacienteResponse historico(@PathVariable Long id) {
+        return historicoService.doPaciente(id);
     }
 
     @PostMapping

@@ -29,6 +29,11 @@ public class Cirurgiao extends Profissional {
     }
 
     @Override
+    public String getAreaAtuacao() {
+        return areaCirurgica;
+    }
+
+    @Override
     public CategoriaProfissional getCategoria() {
         return CategoriaProfissional.CIRURGIAO;
     }

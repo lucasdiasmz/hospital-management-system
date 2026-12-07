@@ -95,6 +95,7 @@ Todas no formato `{ "status": 422, "mensagem": "...", "momento": "2026-11-08T20:
 |---|---|---|
 | GET | `/pacientes` | Lista pacientes |
 | GET | `/pacientes/{id}` | Busca paciente |
+| GET | `/pacientes/{id}/historico` | Histórico médico: atendimentos, internações e observações registradas |
 | POST | `/pacientes` | Cadastra paciente (201) |
 | PUT | `/pacientes/{id}` | Atualiza paciente |
 | DELETE | `/pacientes/{id}` | Remove paciente (204) |
@@ -118,7 +119,7 @@ Detalhes e exemplos em [`docs/sprint2/pessoa2-profissionais.md`](../docs/sprint2
 |---|---|---|
 | GET | `/profissionais?categoria=&especialidade=&incluirInativos=` | Lista (por padrão, só ativos) |
 | GET | `/profissionais/{id}` | Busca |
-| POST | `/profissionais` | Cadastra (`categoria` define a subclasse) |
+| POST | `/profissionais` | Cadastra (`categoria` define a subclasse; a resposta traz `areaAtuacao`, a especialidade de qualquer categoria) |
 | PUT | `/profissionais/{id}` | Atualiza nome, contato e atuação cirúrgica |
 | PATCH | `/profissionais/{id}/desativar` · `/reativar` | Tira ou volta para as buscas |
 | POST | `/profissionais/{id}/encaminhamentos` | Clínico `{id}` encaminha um paciente |
