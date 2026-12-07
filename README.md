@@ -68,6 +68,10 @@ Com base nos wireframes do projeto, estão previstas as seguintes telas:
 - **HTML5** para a estrutura das páginas;
 - **CSS3** para estilização e responsividade;
 - **JavaScript** para interações e atualização dinâmica da interface;
+- **Java + Spring Boot** para a API REST (camadas Controller, Service, Repository e Model);
+- **Spring Data JPA (Hibernate)** para o acesso aos dados;
+- **H2** como banco relacional, em arquivo, para persistir os dados (a justificativa da escolha está no [README do backend](backend/README.md#banco-de-dados-escolha-e-justificativa));
+- **JUnit 5** para os testes automatizados das regras de negócio;
 - **Git** para controle de versão;
 - **GitHub** ou outro repositório Git para hospedagem e colaboração.
 
@@ -280,7 +284,7 @@ docs: adiciona documentação do projeto
 - [ ] Padronizar nomes de arquivos e diretórios.
 - [ ] Centralizar cores, fontes e componentes compartilhados.
 - [ ] Implementar as telas restantes conforme os wireframes.
-- [ ] Substituir dados fictícios por dados da API (feito em pacientes, consultas, internações e quartos).
+- [x] Substituir dados fictícios por dados da API (todas as telas usam `telas/api.js`).
 - [ ] Implementar autenticação e encerramento real da sessão.
 - [x] Adicionar validação aos formulários.
 - [x] Exibir mensagens de carregamento, sucesso e erro.

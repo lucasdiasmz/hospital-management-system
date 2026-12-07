@@ -1,4 +1,4 @@
-# Hospital Vida - API (Sprint 2)
+# Hospital Vida - API (Sprint 3)
 
 API REST do sistema hospitalar em Spring Boot, pacote `br.pucminas.hospitalvida`.
 
@@ -17,6 +17,32 @@ O console fica em `http://localhost:8080/h2-console` com JDBC URL `jdbc:h2:file:
 Os testes (`mvn test`) usam um H2 em memória próprio (`src/test/resources/application.properties`) e não mexem em `data/`.
 
 Testes: `mvn test`.
+
+## Banco de dados: escolha e justificativa
+
+O enunciado permite um banco relacional (MySQL, PostgreSQL ou equivalente) ou um banco de documentos (MongoDB).
+O grupo escolheu um **banco relacional**, usando o **H2** em modo arquivo, acessado pela API via Spring Data JPA (Hibernate).
+
+**Por que relacional e não MongoDB**
+- Os dados do hospital são fortemente relacionados: uma consulta liga um paciente a um profissional, e uma internação
+  liga um paciente, um profissional e um quarto. No modelo relacional essas ligações são chaves estrangeiras, e o banco
+  garante que uma consulta não aponte para um paciente que não existe (integridade dos dados, regra 7 do enunciado).
+- As regras de negócio precisam de transações. Internar um paciente, por exemplo, ocupa uma vaga no quarto e cria a
+  internação ao mesmo tempo, e se uma das duas operações falhar a outra é desfeita (`@Transactional` nos services).
+  Do mesmo jeito, o controle de agenda consulta os atendimentos já gravados antes de salvar um novo.
+- A hierarquia de atendimentos (consulta de rotina, consulta especializada, emergência e procedimento cirúrgico) é
+  mapeada com herança JPA em uma tabela única. Isso permite listar todas as modalidades juntas, como fazem o histórico
+  do paciente e os indicadores.
+
+**Por que o H2**
+- É um banco relacional SQL completo, com tabelas, chaves estrangeiras e transações. Por isso conta como "equivalente"
+  ao MySQL/PostgreSQL.
+- Roda embutido na aplicação: qualquer integrante (ou o professor) clona o repositório e executa `mvn spring-boot:run`
+  sem instalar nem configurar um servidor de banco.
+- Em modo arquivo (`jdbc:h2:file:./data/hospitalvida`) os dados persistem entre execuções. Nos testes é usado um H2
+  em memória separado, então cada execução de `mvn test` começa com o banco limpo.
+- Como todo o acesso passa pelo JPA, trocar para PostgreSQL ou MySQL em produção exige só trocar a dependência do
+  driver e as propriedades `spring.datasource.*`. Nenhuma classe de model, repository ou service muda.
 
 ## Estrutura
 
