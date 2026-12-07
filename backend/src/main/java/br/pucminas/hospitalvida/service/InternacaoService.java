@@ -3,6 +3,7 @@ package br.pucminas.hospitalvida.service;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Predicate;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,9 +41,11 @@ public class InternacaoService {
     /** Filtros opcionais: ?status=  ?pacienteId= */
     @Transactional(readOnly = true)
     public List<Internacao> listar(StatusInternacao status, Long pacienteId) {
+        Predicate<Internacao> filtro = internacao -> status == null || internacao.getStatus() == status;
+        filtro = filtro.and(internacao -> pacienteId == null
+                || pacienteId.equals(internacao.getPaciente().getId()));
         return repository.findAll().stream()
-                .filter(i -> status == null || i.getStatus() == status)
-                .filter(i -> pacienteId == null || pacienteId.equals(i.getPaciente().getId()))
+                .filter(filtro)
                 .sorted(Comparator.comparing(Internacao::getDataEntrada).reversed())
                 .toList();
     }

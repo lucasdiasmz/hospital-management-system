@@ -50,47 +50,61 @@
       <main class="conteudo">
         <div class="breadcrumb">Início / Dashboard</div>
         <h1>Bem-vindo(a), Usuário!</h1>
+        <p id="periodoIndicadores" class="periodo-indicadores"></p>
 
         <section class="cards">
           <article class="card">
             <h2 class="card__titulo"><svg class="ic"><use href="#i-user"/></svg> Pacientes</h2>
-            <p class="card__numero">128</p>
+            <p class="card__numero" id="totalPacientes">-</p>
             <a href="../pacientes/pacientes.html" class="card__link">Ver todos</a>
           </article>
 
           <article class="card">
-            <h2 class="card__titulo"><svg class="ic"><use href="#i-cal"/></svg> Consultas hoje</h2>
-            <p class="card__numero">15</p>
+            <h2 class="card__titulo"><svg class="ic"><use href="#i-cal"/></svg> Consultas concluídas</h2>
+            <p class="card__numero" id="consultasConcluidas">-</p>
             <a href="../consultas/consultas.html" class="card__link">Ver agenda</a>
           </article>
 
           <article class="card">
             <h2 class="card__titulo"><svg class="ic"><use href="#i-bed"/></svg> Internações ativas</h2>
-            <p class="card__numero">8</p>
+            <p class="card__numero" id="internacoesAtivas">-</p>
             <a href="../internacoes/internacao.html" class="card__link">Ver todas</a>
           </article>
 
           <article class="card">
             <h2 class="card__titulo"><svg class="ic"><use href="#i-user"/></svg> Profissionais</h2>
-            <p class="card__numero">42</p>
+            <p class="card__numero" id="totalProfissionais">-</p>
             <a href="../profissionais/profissional.html" class="card__link">Ver todos</a>
           </article>
 
           <article class="card">
             <h2 class="card__titulo"><svg class="ic"><use href="#i-bed"/></svg> Quartos ocupados</h2>
-            <p class="card__numero">6</p>
+            <p class="card__numero" id="quartosOcupados">-</p>
             <a href="../quartos/quarto.html" class="card__link">Ver quartos</a>
           </article>
 
           <article class="card">
             <h2 class="card__titulo"><svg class="ic"><use href="#i-bed"/></svg> Quartos disponíveis</h2>
-            <p class="card__numero">14</p>
+            <p class="card__numero" id="quartosDisponiveis">-</p>
             <a href="../quartos/quarto.html" class="card__link">Ver quartos</a>
+          </article>
+        </section>
+        <p id="mensagemIndicadores" class="mensagem-indicadores" role="status" hidden></p>
+        <section class="indicadores-detalhados" aria-label="Detalhamento dos atendimentos">
+          <article>
+            <h2>Atendimentos por modalidade</h2>
+            <ul id="atendimentosPorModalidade"></ul>
+          </article>
+          <article>
+            <h2>Atendimentos por profissional</h2>
+            <ul id="atendimentosPorProfissional"></ul>
           </article>
         </section>
       </main>
     </div>
 
   </div>
+  <script src="../api.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>

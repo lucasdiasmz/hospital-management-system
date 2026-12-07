@@ -171,3 +171,27 @@ h1 {
 }
 
 .card__link:hover { text-decoration: underline; }
+
+.periodo-indicadores { margin-top: 8px; color: #6b7a8c; font-size: 13px; }
+
+.indicadores-detalhados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(214px, 1fr));
+  gap: 27px;
+  margin-top: 28px;
+}
+
+.indicadores-detalhados article {
+  padding: 18px;
+  border: 1px solid #c9d3de;
+  border-radius: 10px;
+}
+
+.indicadores-detalhados h2 { font-size: 16px; }
+.indicadores-detalhados ul { margin: 14px 0 0 18px; color: #536273; }
+.indicadores-detalhados li { margin: 7px 0; }
+.mensagem-indicadores { margin-top: 12px; color: #9b1c1c; }
+
+@media (max-width: 720px) {
+  .indicadores-detalhados { grid-template-columns: 1fr; }
+}

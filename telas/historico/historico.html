@@ -53,33 +53,31 @@
               <input id="patientSearch" type="search" placeholder="Busque por nome ou CPF" autocomplete="off">
             </div>
             <select id="patientSelect" aria-label="Selecionar paciente">
-              <option value="joao">João Silva</option>
-              <option value="maria">Maria Oliveira</option>
-              <option value="carlos">Carlos Santos</option>
+              <option value="">Carregando pacientes...</option>
             </select>
           </div>
         </section>
 
         <section class="patient-card" aria-labelledby="patientName">
-          <div class="patient-avatar" id="patientInitials" aria-hidden="true">JS</div>
+          <div class="patient-avatar" id="patientInitials" aria-hidden="true">-</div>
           <div class="patient-main">
             <span class="section-label">Paciente</span>
-            <h2 id="patientName">João Silva</h2>
+            <h2 id="patientName">Selecione um paciente</h2>
           </div>
           <dl class="patient-meta">
-            <div><dt>CPF</dt><dd id="patientCpf">123.456.789-00</dd></div>
-            <div><dt>Data de nascimento</dt><dd id="patientBirth">01/01/1980</dd></div>
+            <div><dt>CPF</dt><dd id="patientCpf">-</dd></div>
+            <div><dt>Data de nascimento</dt><dd id="patientBirth">-</dd></div>
           </dl>
         </section>
 
         <section class="history-section" aria-labelledby="consultationsTitle">
           <div class="section-header">
-            <div><span class="section-icon">▣</span><h2 id="consultationsTitle">Consultas realizadas</h2></div>
-            <span class="count" id="consultationsCount">3 registros</span>
+            <div><span class="section-icon">▣</span><h2 id="consultationsTitle">Atendimentos realizados</h2></div>
+            <span class="count" id="consultationsCount">0 registros</span>
           </div>
           <div class="table-wrapper">
             <table>
-              <thead><tr><th>Data</th><th>Profissional</th><th>Motivo</th><th>Observações</th></tr></thead>
+              <thead><tr><th>Data</th><th>Modalidade</th><th>Profissional</th><th>Detalhes</th><th>Situação</th></tr></thead>
               <tbody id="consultationsBody"></tbody>
             </table>
           </div>
@@ -89,7 +87,7 @@
         <section class="history-section" aria-labelledby="admissionsTitle">
           <div class="section-header">
             <div><span class="section-icon">♨</span><h2 id="admissionsTitle">Internações realizadas</h2></div>
-            <span class="count" id="admissionsCount">1 registro</span>
+            <span class="count" id="admissionsCount">0 registros</span>
           </div>
           <div class="table-wrapper">
             <table>
@@ -104,7 +102,7 @@
           <div class="info-icon" aria-hidden="true">i</div>
           <div>
             <h2 id="relevantInfoTitle">Informações relevantes</h2>
-            <p>Histórico complementar, alergias e informações registradas durante os atendimentos.</p>
+            <p>Informações registradas durante os atendimentos.</p>
             <p class="empty-info" id="relevantInfo">Nenhuma informação adicional registrada.</p>
           </div>
         </section>
@@ -113,6 +111,7 @@
   </div>
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../api.js"></script>
   <script src="historico.js"></script>
 </body>
 </html>
