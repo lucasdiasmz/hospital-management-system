@@ -29,7 +29,7 @@ src/main/java/br/pucminas/hospitalvida/
 ├── controller/     endpoints REST
 ├── config/         liberação de CORS para as telas
 └── exception/      exceções de negócio e tratamento global de erros
-docs/diagrama-classes.md   diagrama de classes (Mermaid)
+docs/diagrama-classes.md   diagrama de classes (Mermaid); o material das sprints fica em ../docs/
 ```
 
 ## Divisão das tarefas
@@ -37,8 +37,8 @@ docs/diagrama-classes.md   diagrama de classes (Mermaid)
 | Pessoa | Parte | Situação |
 |---|---|---|
 | 1 | Base do projeto, tratamento de erros, pacientes, diagrama, integração | pronto |
-| 2 | Profissionais de saúde e encaminhamentos (`docs/pessoa2-profissionais.md`) | integrado |
-| 3 | Consultas, emergências e situações (`docs/pessoa3-consultas.md`) | integrado |
+| 2 | Profissionais de saúde e encaminhamentos (`docs/sprint2/pessoa2-profissionais.md`) | integrado |
+| 3 | Consultas, emergências e situações (`docs/sprint2/pessoa3-consultas.md`) | integrado |
 | 4 | Procedimento cirúrgico, internações e quartos | integrado |
 
 Uma branch por pessoa, com merge na `main` após revisão de outro integrante.
@@ -86,7 +86,7 @@ Regras:
 
 ## Profissionais (Pessoa 2)
 
-Detalhes e exemplos em [`docs/pessoa2-profissionais.md`](../docs/pessoa2-profissionais.md).
+Detalhes e exemplos em [`docs/sprint2/pessoa2-profissionais.md`](../docs/sprint2/pessoa2-profissionais.md).
 
 | Método | Rota | Descrição |
 |---|---|---|
@@ -101,7 +101,7 @@ Detalhes e exemplos em [`docs/pessoa2-profissionais.md`](../docs/pessoa2-profiss
 
 ## Consultas e emergências (Pessoa 3)
 
-Detalhes e exemplos em [`docs/pessoa3-consultas.md`](../docs/pessoa3-consultas.md).
+Detalhes e exemplos em [`docs/sprint2/pessoa3-consultas.md`](../docs/sprint2/pessoa3-consultas.md).
 
 | Método | Rota | Descrição |
 |---|---|---|

@@ -10,7 +10,7 @@ Sistema de Gestão Hospitalar desenvolvido a partir de wireframes de alta fideli
 - [Funcionalidades](#funcionalidades)
 - [Telas previstas](#telas-previstas)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
-- [Estrutura sugerida](#estrutura-sugerida)
+- [Estrutura do repositório](#estrutura-do-repositório)
 - [Como executar](#como-executar)
 - [Navegação entre as telas](#navegação-entre-as-telas)
 - [Tela de histórico](#tela-de-histórico)
@@ -73,87 +73,64 @@ Com base nos wireframes do projeto, estão previstas as seguintes telas:
 
 O frontend foi desenvolvido sem dependência obrigatória de frameworks ou bibliotecas externas.
 
-## Estrutura sugerida
-
-A estrutura abaixo mantém cada funcionalidade em uma pasta própria:
+## Estrutura do repositório
 
 ```text
-hospital-vida/
-├── README.md
-│
-├── login/
-│   ├── login.html
-│   ├── login.css
-│   └── login.js
-│
-├── inicio/
-│   ├── inicio.html
-│   ├── inicio.css
-│   └── inicio.js
-│
-├── pacientes/
-│   ├── pacientes.html
-│   ├── cadastrar-paciente.html
-│   ├── pacientes.css
-│   └── pacientes.js
-│
-├── profissionais/
-│   ├── profissionais.html
-│   ├── cadastrar-profissional.html
-│   ├── profissionais.css
-│   └── profissionais.js
-│
-├── consultas/
-│   ├── consultas.html
-│   ├── agendar-consulta.html
-│   ├── consultas.css
-│   └── consultas.js
-│
-├── internacoes/
-│   ├── internacoes.html
-│   ├── internacoes.css
-│   └── internacoes.js
-│
-├── quartos/
-│   ├── quartos.html
-│   ├── quartos.css
-│   └── quartos.js
-│
-├── historico/
-│   ├── historico.html
-│   ├── historico.css
-│   └── historico.js
-│
-├── perfil/
-│   ├── perfil.html
-│   ├── perfil.css
-│   └── perfil.js
-│
-└── assets/
-    ├── imagens/
-    ├── icones/
-    └── fontes/
+hospital-management-system/
+├── README.md                  este arquivo
+├── backend/                   API REST (Java 21 + Spring Boot + H2)
+│   ├── README.md              endpoints, regras e formato de erros
+│   ├── docs/
+│   │   └── diagrama-classes.md   diagrama de classes atual (Mermaid)
+│   ├── pom.xml
+│   └── src/
+│       ├── main/java/br/pucminas/hospitalvida/
+│       │   ├── config/        CORS para as telas
+│       │   ├── controller/    endpoints REST
+│       │   ├── dto/           corpos de requisição
+│       │   ├── exception/     exceções de negócio e tratamento global de erros
+│       │   ├── model/         entidades JPA e regras de domínio (enums em model/enums)
+│       │   ├── repository/    interfaces Spring Data JPA
+│       │   └── service/       regras de aplicação
+│       ├── main/resources/    application.properties (H2 em arquivo)
+│       └── test/              testes JUnit (H2 em memória)
+├── telas/                     frontend (HTML, CSS e JavaScript puros)
+│   ├── api.js                 função api() usada por todas as telas
+│   ├── inicio/                dashboard
+│   ├── pacientes/             lista e cadastro (cad_pacientes/)
+│   ├── profissionais/         lista e cadastro
+│   ├── consultas/             lista e agendamento (novaConsulta/)
+│   ├── internacoes/           lista e nova internação (novaInternacao/)
+│   ├── quartos/               lista e cadastro de quartos
+│   └── historico/             histórico do paciente
+└── docs/                      entregas de cada sprint
+    ├── sprint1/               diagrama de classes e cartões CRC
+    ├── sprint2/               divisão das partes 2 e 3 e diagrama da branch sprint2-backend
+    └── sprint3/               divisão do trabalho da Sprint 3
 ```
 
-A estrutura real pode ser diferente. Caso os nomes das pastas ou arquivos sejam alterados, os caminhos presentes nos links também deverão ser atualizados.
+Cada tela fica na própria pasta, com o `.html`, o `.css` e o `.js` juntos.
 
 ## Como executar
 
-### Opção 1: abrir diretamente no navegador
+1. Suba a API (precisa de Java 21 e Maven):
 
-1. Faça o download ou clone o repositório.
-2. Entre na pasta do projeto.
-3. Abra o arquivo inicial, por exemplo `login/login.html` ou `inicio/inicio.html`.
+   ```powershell
+   cd backend
+   mvn spring-boot:run
+   ```
 
-### Opção 2: usar o Live Server
+   Ela fica em `http://localhost:8080`. Os dados ficam salvos em `backend/data/` (pasta fora do Git).
 
-No Visual Studio Code:
+2. Abra as telas com o **Live Server** do VS Code: clique com o botão direito em `telas/inicio/dashboard.html`
+   e escolha **Open with Live Server**. As telas chamam a API pelo `telas/api.js`.
 
-1. instale a extensão **Live Server**;
-2. clique com o botão direito no arquivo HTML inicial;
-3. selecione **Open with Live Server**.
+3. Para rodar os testes do backend:
 
-O Live Server é recomendado porque atualiza a página após alterações nos arquivos e reduz problemas durante o desenvolvimento local.
+   ```powershell
+   cd backend
+   mvn test
+   ```
 
 ## Navegação entre as telas
 
@@ -230,22 +207,20 @@ Os pacientes e registros presentes no JavaScript são dados de demonstração. E
 
 A API fica em `backend/` e sobe em `http://localhost:8080` com `mvn spring-boot:run`. Endpoints, regras e
 formato de erros estão no [README do backend](backend/README.md); o diagrama de classes está em
-[`backend/docs/diagrama-classes.md`](backend/docs/diagrama-classes.md). O diagrama e os cartões CRC da Sprint 1
-estão em [`docs/sprint1/`](docs/sprint1/).
+[`backend/docs/diagrama-classes.md`](backend/docs/diagrama-classes.md). O material de cada sprint
+está em [`docs/`](docs/): [`sprint1/`](docs/sprint1/), [`sprint2/`](docs/sprint2/) e [`sprint3/`](docs/sprint3/).
 
-Exemplo genérico de leitura de um histórico:
+Todas as telas usam a função `api(caminho, metodo, corpo)` de `telas/api.js`, que devolve `{ ok, status, dados }`
+e, em caso de erro, traz o texto da API em `dados.mensagem`. Exemplo:
 
 ```javascript
-async function carregarHistorico(idPaciente) {
-  const resposta = await fetch(`/api/pacientes/${idPaciente}/historico`);
-
-  if (!resposta.ok) {
-    throw new Error("Não foi possível carregar o histórico do paciente.");
+api("/internacoes").then(resposta => {
+  if (resposta.ok) {
+    desenharTabela(resposta.dados);
+  } else {
+    mostrarMensagem(resposta.dados.mensagem);
   }
-
-  const historico = await resposta.json();
-  return historico;
-}
+});
 ```
 
 Na integração, recomenda-se:
@@ -300,17 +275,17 @@ docs: adiciona documentação do projeto
 
 ## Próximos passos
 
-- [ ] Conectar todas as páginas pelo menu lateral.
+- [x] Conectar todas as páginas pelo menu lateral.
 - [ ] Padronizar nomes de arquivos e diretórios.
 - [ ] Centralizar cores, fontes e componentes compartilhados.
 - [ ] Implementar as telas restantes conforme os wireframes.
-- [ ] Substituir dados fictícios por dados da API.
+- [ ] Substituir dados fictícios por dados da API (feito em pacientes, consultas, internações e quartos).
 - [ ] Implementar autenticação e encerramento real da sessão.
-- [ ] Adicionar validação aos formulários.
-- [ ] Exibir mensagens de carregamento, sucesso e erro.
+- [x] Adicionar validação aos formulários.
+- [x] Exibir mensagens de carregamento, sucesso e erro.
 - [ ] Testar a navegação em diferentes navegadores.
 - [ ] Revisar acessibilidade e responsividade.
-- [ ] Adicionar testes automatizados quando o projeto evoluir.
+- [x] Adicionar testes automatizados (JUnit no backend).
 
 ## Observações
 

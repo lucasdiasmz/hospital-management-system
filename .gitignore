@@ -1,0 +1,11 @@
+# Configuração local do Claude Code
+.claude/
+
+# Esqueleto antigo do backend, substituído por backend/
+backend-esqueleto-antigo/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
