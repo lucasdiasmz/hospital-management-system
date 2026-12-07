@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergências - Hospital Vida +</title>
+  <link rel="stylesheet" href="emergencias.css">
+</head>
+<body>
+
+  <!-- Ícones (sprite SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M3 14v-3h8a3 3 0 0 1 3 3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></symbol>
+  </svg>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo"><svg class="ic"><use href="#i-plus"/></svg> Hospital Vida +</div>
+      <ul class="nav">
+        <li><a href="../inicio/dashboard.html"><svg class="ic"><use href="#i-home"/></svg> Início</a></li>
+        <li><a href="../pacientes/pacientes.html"><svg class="ic"><use href="#i-user"/></svg> Pacientes</a></li>
+        <li><a href="../profissionais/profissional.html"><svg class="ic"><use href="#i-brief"/></svg> Profissionais</a></li>
+        <li><a href="../consultas/consultas.html"><svg class="ic"><use href="#i-cal"/></svg> Consultas</a></li>
+        <li><a href="emergencias.html" class="ativo"><svg class="ic"><use href="#i-alert"/></svg> Emergências</a></li>
+        <li><a href="../internacoes/internacao.html"><svg class="ic"><use href="#i-bed"/></svg> Internações</a></li>
+        <li><a href="../quartos/quarto.html"><svg class="ic"><use href="#i-bed"/></svg> Quartos</a></li>
+        <li><a href="../historico/historico.html"><svg class="ic"><use href="#i-clock"/></svg> Histórico</a></li>
+      </ul>
+    </aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="busca">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="text" placeholder="Buscar...">
+        </div>
+        <div class="usuario">
+          <span>Usuário</span>
+          <div class="usuario__avatar"></div>
+        </div>
+      </header>
+
+      <main class="conteudo">
+        <div class="breadcrumb">Emergências / Fila</div>
+
+        <div class="cabecalho">
+          <h1>Emergências</h1>
+          <button type="button" id="btnNovaEmergencia" class="btn btn--primario">
+            <svg class="ic"><use href="#i-plus"/></svg> Nova Emergência
+          </button>
+        </div>
+
+        <p class="subtitulo">A fila vem da API já ordenada pela classificação de prioridade (crítica primeiro) e, depois, pela ordem de chegada.</p>
+
+        <div class="filtros">
+          <div class="campo-busca">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="text" id="busca" placeholder="Buscar por paciente ou queixa...">
+          </div>
+          <label class="filtro-select">
+            <svg class="ic"><use href="#i-filter"/></svg>
+            <select id="filtroStatus" aria-label="Filtrar por situação">
+              <option value="">Todas as situações</option>
+              <option value="AGUARDANDO" selected>Aguardando</option>
+              <option value="INICIADO">Em atendimento</option>
+              <option value="CONCLUIDO">Concluído</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="mensagem" class="mensagem" hidden></p>
+
+        <section id="painelNova" class="painel" hidden>
+          <h2>Registrar emergência</h2>
+          <form id="formEmergencia" class="painel__linha">
+            <label>Paciente *
+              <select id="paciente" required></select>
+            </label>
+            <label>Prioridade *
+              <select id="prioridade" required>
+                <option value="CRITICA">Crítica</option>
+                <option value="ALTA">Alta</option>
+                <option value="MODERADA" selected>Moderada</option>
+                <option value="BAIXA">Baixa</option>
+              </select>
+            </label>
+            <label class="painel__largo">Queixa principal *
+              <input type="text" id="queixa" placeholder="Ex.: dor no peito há 2 horas" required>
+            </label>
+            <button type="submit" class="btn btn--claro">Registrar</button>
+          </form>
+          <button type="button" class="painel__fechar" data-fechar="painelNova">Fechar</button>
+        </section>
+
+        <section id="painelIniciar" class="painel" hidden>
+          <h2>Iniciar atendimento de <span id="iniciarPaciente"></span></h2>
+          <form id="formIniciar" class="painel__linha">
+            <label>Médico responsável *
+              <select id="medico" required></select>
+            </label>
+            <button type="submit" class="btn btn--claro">Iniciar atendimento</button>
+          </form>
+          <button type="button" class="painel__fechar" data-fechar="painelIniciar">Fechar</button>
+        </section>
+
+        <section id="painelConcluir" class="painel" hidden>
+          <h2>Concluir atendimento de <span id="concluirPaciente"></span></h2>
+          <form id="formConcluir" class="painel__linha">
+            <label class="painel__largo">Observações finais
+              <input type="text" id="observacoesFinais" placeholder="Opcional">
+            </label>
+            <button type="submit" class="btn btn--claro">Concluir atendimento</button>
+          </form>
+          <button type="button" class="painel__fechar" data-fechar="painelConcluir">Fechar</button>
+        </section>
+
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Prioridade</th>
+              <th>Paciente</th>
+              <th>Queixa principal</th>
+              <th>Chegada</th>
+              <th>Médico</th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela">
+            <tr><td colspan="7" class="vazio">Carregando a fila de emergência...</td></tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+
+  </div>
+  <script src="../api.js"></script>
+  <script src="emergencias.js"></script>
+</body>
+</html>

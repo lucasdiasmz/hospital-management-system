@@ -1,6 +1,7 @@
 /*
  * Lista de consultas ligada à API (Sprint 3).
- *   GET   /consultas?situacao=          -> preenche a tabela
+ *   GET   /consultas?situacao=&profissionalId=  -> preenche a tabela (filtros feitos na API)
+ *   GET   /profissionais                -> opções do filtro por profissional responsável
  *   PATCH /consultas/{id}/situacao      -> troca a situação pela coluna Ações
  * A busca por texto filtra a tabela já carregada (paciente ou profissional).
  */
@@ -27,6 +28,7 @@ const PROXIMAS_SITUACOES = {
 const corpoTabela = document.getElementById("corpoTabela");
 const campoBusca = document.getElementById("busca");
 const filtroSituacao = document.getElementById("filtroSituacao");
+const filtroProfissional = document.getElementById("filtroProfissional");
 const mensagem = document.getElementById("mensagem");
 
 let consultas = [];
@@ -38,9 +40,11 @@ function mostrarMensagem(texto, sucesso = false) {
 }
 
 function carregarConsultas() {
-  const situacao = filtroSituacao.value;
-  const caminho = situacao ? "/consultas?situacao=" + situacao : "/consultas";
-  api(caminho).then(resposta => {
+  const filtros = new URLSearchParams();
+  if (filtroSituacao.value) filtros.set("situacao", filtroSituacao.value);
+  if (filtroProfissional.value) filtros.set("profissionalId", filtroProfissional.value);
+  const consulta = filtros.toString();
+  api(consulta ? "/consultas?" + consulta : "/consultas").then(resposta => {
     if (!resposta.ok) {
       corpoTabela.innerHTML = '<tr><td colspan="6" class="vazio">Não foi possível carregar as consultas.</td></tr>';
       mostrarMensagem(resposta.dados.mensagem);
@@ -103,5 +107,16 @@ corpoTabela.addEventListener("change", evento => {
 
 campoBusca.addEventListener("input", desenharTabela);
 filtroSituacao.addEventListener("change", carregarConsultas);
+filtroProfissional.addEventListener("change", carregarConsultas);
+
+function carregarProfissionais() {
+  api("/profissionais?incluirInativos=true").then(resposta => {
+    if (!resposta.ok) return;
+    filtroProfissional.innerHTML = '<option value="">Todos os profissionais</option>' + resposta.dados
+      .map(p => `<option value="${p.id}">${escaparHtml(p.nome)}</option>`).join("");
+  });
+}
+
+carregarProfissionais();
 
 carregarConsultas();

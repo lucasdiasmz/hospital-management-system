@@ -100,6 +100,7 @@ hospital-management-system/
 │   ├── pacientes/             lista e cadastro (cad_pacientes/)
 │   ├── profissionais/         lista e cadastro
 │   ├── consultas/             lista e agendamento (novaConsulta/)
+│   ├── emergencias/           fila de emergência ordenada pela prioridade
 │   ├── internacoes/           lista e nova internação (novaInternacao/)
 │   ├── quartos/               lista e cadastro de quartos
 │   └── historico/             histórico do paciente
